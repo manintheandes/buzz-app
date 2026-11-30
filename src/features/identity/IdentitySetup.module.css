@@ -155,7 +155,7 @@
 
 /* Mobile welcome is always the light brand palette, independent of app theme. */
 .welcome {
-  background: #d7d72e;
+  background: #2e7f80; /* flkboard: Monarch teal (was Buzz chartreuse) */
   color: var(--text-standard);
 }
 .welcome .wordmark {
@@ -313,7 +313,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: #d7d72e;
+  background: #2e7f80; /* flkboard: Monarch teal (was Buzz chartreuse) */
   z-index: -2;
   pointer-events: none;
 }
