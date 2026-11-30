@@ -17,6 +17,18 @@
   --neutral-12: #222222;
   --neutral-navigation-unread: #222222;
 
+  --brand-chartreuse: #46a5a6;
+  --brand-chartreuse-dimmed: #2e7f80;
+}
+
+
+/* Teal is the only accent: same specificity as Buzz's :root[data-accent="citrus"] rules and loaded
+   later, so it wins whichever accent is saved (Buzz defaults to citrus, a yellow-green). */
+:root,
+:root[data-accent],
+[data-accent],
+[data-accent][data-color-mode="light"],
+[data-accent][data-color-mode="dark"] {
   /* teal accent, light (step 9 = #2E7F80) */
   --accent-1-light: #f3f9f9; --accent-2-light: #e8f3f3; --accent-3-light: #d4eaea; --accent-4-light: #bfdfdf;
   --accent-5-light: #a6d2d3; --accent-6-light: #86c1c2; --accent-7-light: #63acad; --accent-8-light: #469798;
@@ -24,6 +36,12 @@
   --accent-contrast-light: #ffffff; --accent-ink-light: #ffffff;
   --accent-link-light: #2e7f80; --accent-link-hover-light: #215d5e;
 
+  /* Buzz's citrus (yellow-green) palette, used directly in places: same teal ramp */
+  --citrus-1-light: #f3f9f9; --citrus-2-light: #e8f3f3; --citrus-3-light: #d4eaea; --citrus-4-light: #bfdfdf; --citrus-5-light: #a6d2d3; --citrus-6-light: #86c1c2;
+  --citrus-7-light: #63acad; --citrus-8-light: #469798; --citrus-9-light: #2e7f80; --citrus-10-light: #286f70; --citrus-11-light: #215d5e; --citrus-12-light: #143a3a;
+  --citrus-1-dark: #141c1c; --citrus-2-dark: #172324; --citrus-3-dark: #1b2d2e; --citrus-4-dark: #1f3839; --citrus-5-dark: #244445; --citrus-6-dark: #2b5455;
+  --citrus-7-dark: #346768; --citrus-8-dark: #3d7d7e; --citrus-9-dark: #46a5a6; --citrus-10-dark: #55b2b3; --citrus-11-dark: #7cc6c7; --citrus-12-dark: #c8eaea;
+  --citrus-contrast-light: #ffffff; --citrus-ink-light: #ffffff; --citrus-contrast-dark: #10292a; --citrus-ink-dark: #10292a;
   /* teal accent, dark (step 9 = #46A5A6) */
   --accent-1-dark: #141c1c; --accent-2-dark: #172324; --accent-3-dark: #1b2d2e; --accent-4-dark: #1f3839;
   --accent-5-dark: #244445; --accent-6-dark: #2b5455; --accent-7-dark: #346768; --accent-8-dark: #3d7d7e;
@@ -31,8 +49,6 @@
   --accent-contrast-dark: #10292a; --accent-ink-dark: #10292a;
   --accent-link-dark: #46a5a6; --accent-link-hover-dark: #7cc6c7;
 
-  --brand-chartreuse: #46a5a6;
-  --brand-chartreuse-dimmed: #2e7f80;
 }
 
 /* dark: charcoal ground #222222, white type, labels #999999, secondary #C9C9C9 */
