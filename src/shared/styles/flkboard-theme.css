@@ -1,0 +1,57 @@
+/* flkboard: Monarch's /visual look on top of Buzz's design system (Josh, 2026-11-30).
+   Charcoal ground, white type, teal for the point; a matching light theme. Colours from the /visual kit
+   (jviola): light ground #FFFFFF, text #222222, teal #2E7F80, labels #6B6B6B; dark ground #222222,
+   text #FFFFFF, teal #46A5A6, labels #999999, secondary #C9C9C9. Text on strong teal: white (light),
+   #10292A (dark). Fonts: Haas Grot Disp (licensed; not bundled in this public repo, falls back to
+   Helvetica Neue, then Arial) and IBM Plex Mono. Loaded last, so it overrides only what it names. */
+
+:root {
+  --font-sans: "Haas Grot Disp", "Haas Grot Disp R", "Neue Haas Grotesk Display", "Helvetica Neue", Arial, sans-serif;
+  --font-system-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* light neutrals: text #222222, labels #6B6B6B */
+  --neutral-9: #6b6b6b;
+  --neutral-10: #6b6b6b;
+  --neutral-11: #222222;
+  --neutral-12: #222222;
+  --neutral-navigation-unread: #222222;
+
+  /* teal accent, light (step 9 = #2E7F80) */
+  --accent-1-light: #f3f9f9; --accent-2-light: #e8f3f3; --accent-3-light: #d4eaea; --accent-4-light: #bfdfdf;
+  --accent-5-light: #a6d2d3; --accent-6-light: #86c1c2; --accent-7-light: #63acad; --accent-8-light: #469798;
+  --accent-9-light: #2e7f80; --accent-10-light: #286f70; --accent-11-light: #215d5e; --accent-12-light: #143a3a;
+  --accent-contrast-light: #ffffff; --accent-ink-light: #ffffff;
+  --accent-link-light: #2e7f80; --accent-link-hover-light: #215d5e;
+
+  /* teal accent, dark (step 9 = #46A5A6) */
+  --accent-1-dark: #141c1c; --accent-2-dark: #172324; --accent-3-dark: #1b2d2e; --accent-4-dark: #1f3839;
+  --accent-5-dark: #244445; --accent-6-dark: #2b5455; --accent-7-dark: #346768; --accent-8-dark: #3d7d7e;
+  --accent-9-dark: #46a5a6; --accent-10-dark: #55b2b3; --accent-11-dark: #7cc6c7; --accent-12-dark: #c8eaea;
+  --accent-contrast-dark: #10292a; --accent-ink-dark: #10292a;
+  --accent-link-dark: #46a5a6; --accent-link-hover-dark: #7cc6c7;
+
+  --brand-chartreuse: #46a5a6;
+  --brand-chartreuse-dimmed: #2e7f80;
+}
+
+/* dark: charcoal ground #222222, white type, labels #999999, secondary #C9C9C9 */
+:root[data-color-mode="dark"],
+.dark {
+  --neutral-1: #1b1b1b;
+  --neutral-inset-subtle: #202020;
+  --neutral-2: #1e1e1e;
+  --neutral-3: #222222;
+  --neutral-4: #2a2a2a;
+  --neutral-5: #333333;
+  --neutral-6: #404040;
+  --neutral-7: #595959;
+  --neutral-8: #737373;
+  --neutral-9: #999999;
+  --neutral-10: #c9c9c9;
+  --neutral-11: #e6e6e6;
+  --neutral-12: #ffffff;
+  --bubble-neutral: #2c2c2c;
+  --bubble-received: #282828;
+  --bubble-received-raised: #333333;
+}

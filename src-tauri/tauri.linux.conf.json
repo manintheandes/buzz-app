@@ -1,9 +1,9 @@
 {
-  "productName": "Buzz Foundation",
+  "productName": "flkboard",
   "app": {
     "windows": [
       {
-        "title": "Buzz",
+        "title": "flkboard",
         "dragDropEnabled": false,
         "width": 1200,
         "height": 800,
