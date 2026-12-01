@@ -146,6 +146,8 @@ import { ReportMessageDialog } from "./ReportMessageDialog";
 import { messageCopyLink, messageCopyText } from "./message-copy";
 import { avatarMedia } from "../../shared/avatar-source";
 import { useThreadDraft } from "./draft-places";
+import { ActionDeck } from "./ActionDeck";
+import { parseDeck } from "./action-deck";
 
 export type MessageLinkOrigin = Readonly<{
   rootId: string;
@@ -567,6 +569,14 @@ function MessageRowContent({
     !!viewer &&
     row.authorId === viewer;
   const emojiOnly = usesLargeEmojiPresentation(displayRow.content, row.emoji);
+  // flkboard: one ```deck block makes the message an action card deck.
+  const actionDeck = useMemo(
+    () =>
+      row.diff || row.forward || row.audience === "details"
+        ? null
+        : parseDeck(displayRow.content),
+    [row.diff, row.forward, row.audience, displayRow.content],
+  );
   const canReact = !!(
     extensions &&
     session &&
@@ -1155,6 +1165,53 @@ function MessageRowContent({
           participantProfiles={participantProfiles}
         />
       </DetailsMessage>
+    ) : actionDeck ? (
+      <div>
+        {actionDeck.before.trim() && (
+          <MessageMarkdown
+            directory={directory}
+            session={references}
+            scope={scope}
+            row={{
+              ...displayRow,
+              content: actionDeck.before,
+              attachmentSeams: [],
+            }}
+            extensions={extensions}
+            media={media}
+            onOpenLink={openLink}
+            canOpenLink={canOpenLink}
+            participantProfiles={participantProfiles}
+            edited={
+              !actionDeck.after.trim() && editedInBody && displayRow.edited
+            }
+          />
+        )}
+        <ActionDeck
+          deck={actionDeck.deck}
+          message={row}
+          session={session}
+          viewer={viewer}
+        />
+        {actionDeck.after.trim() && (
+          <MessageMarkdown
+            directory={directory}
+            session={references}
+            scope={scope}
+            row={{
+              ...displayRow,
+              content: actionDeck.after,
+              attachmentSeams: [],
+            }}
+            extensions={extensions}
+            media={media}
+            onOpenLink={openLink}
+            canOpenLink={canOpenLink}
+            participantProfiles={participantProfiles}
+            edited={true && editedInBody && displayRow.edited}
+          />
+        )}
+      </div>
     ) : (
       <MessageMarkdown
         directory={directory}
