@@ -234,7 +234,7 @@ it.each([
   });
 });
 
-it("stays unavailable while Buzz can't create chats", async () => {
+it("stays unavailable while flkboard can't create chats", async () => {
   const { navigation } = fakeNavigation();
   render(
     <MenuRoot>

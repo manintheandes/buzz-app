@@ -44,7 +44,7 @@ export type AgentIdentity = Readonly<{
 /** An agent in one community: what calls made there as the agent name. */
 export type Membership = Readonly<{ pubkey: string; relay: string }>;
 /** Where an earlier agent system saved an identity on this machine: this app's
- * harness agents, or the installed or development build of old Buzz. */
+ * harness agents, or the installed or development build of old flkboard. */
 export type PortSource = "harness" | "installed" | "development";
 /** An identity an earlier agent system saved, which Agents can take over. */
 export type SavedConnection = Readonly<{
@@ -62,7 +62,7 @@ export type PortableAgent = Readonly<{
   /** The community it was saved for there, if valid. */
   relay: string;
 }>;
-/** An old Buzz team as old Buzz last saved it, keyed by its old ID. */
+/** An old flkboard team as old flkboard last saved it, keyed by its old ID. */
 export type OldTeam = Readonly<{
   id: string;
   name: string;

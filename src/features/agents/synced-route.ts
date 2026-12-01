@@ -6,7 +6,7 @@
 //
 // Synced settings:
 // The route sits beside `settings`, as `modelRoute: "<id>"`, and
-// `settings.model` stays empty. A version of Buzz without routes reads only
+// `settings.model` stays empty. A version of flkboard without routes reads only
 // `settings`, so it runs the harness's default instead of handing a route to
 // its harness as a model. That version keeps `modelRoute` when it saves
 // (NIP-AP "Editing"), so the route holds only while `settings.model` is

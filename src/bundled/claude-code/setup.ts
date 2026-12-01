@@ -21,7 +21,7 @@ import {
 
 export type ClaudeStatus =
   | Readonly<{ state: "missing" }>
-  /** Older than Buzz drives; Install updates it. */
+  /** Older than flkboard drives; Install updates it. */
   | Readonly<{ state: "outdated"; version: string }>
   | Readonly<{ state: "signed-out"; version: string }>
   | Readonly<{ state: "ready"; version: string; account?: string }>
@@ -288,8 +288,8 @@ export class ClaudeSetup {
   private cancelled = false;
   /** Releases that failed their test, not downloaded again until restart. */
   private readonly refused = new Set<string>();
-  /** Looking for Buzz's copy or downloading one, which deliveries wait for
-   * while Buzz has found no copy to run. */
+  /** Looking for flkboard's copy or downloading one, which deliveries wait for
+   * while flkboard has found no copy to run. */
   private holding: Promise<void> | undefined;
 
   /** Starts `claude` with the credentials when there are any. */
@@ -527,7 +527,7 @@ export class ClaudeSetup {
     const status = this.state.status;
     if (status?.state === "outdated")
       throw new Error(
-        `Claude ${status.version} is older than Buzz needs (${MIN_VERSION}), and updating it failed. Update it in Settings.`,
+        `Claude ${status.version} is older than flkboard needs (${MIN_VERSION}), and updating it failed. Update it in Settings.`,
       );
   }
   /** Makes `work` what deliveries wait on, until it ends. */
@@ -611,7 +611,7 @@ export class ClaudeSetup {
       return;
     if (compareVersions(latest, MIN_VERSION) < 0)
       throw new Error(
-        `Claude ${latest} is older than Buzz needs (${MIN_VERSION}).`,
+        `Claude ${latest} is older than flkboard needs (${MIN_VERSION}).`,
       );
     const platform =
       PLATFORMS[(await collect(spawn, "platform", [])).stdout.trim()];
@@ -633,7 +633,7 @@ export class ClaudeSetup {
       this.refused.add(latest);
       const reason = `Claude ${latest} failed its test: ${message(error)}`;
       this.set({
-        notice: current ? `${reason}. Buzz keeps using ${current}.` : reason,
+        notice: current ? `${reason}. flkboard keeps using ${current}.` : reason,
       });
       throw new Error(reason);
     }

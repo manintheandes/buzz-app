@@ -673,7 +673,7 @@ export function ManagedPluginReview({
           </p>
           {existing?.source === "bundled" ? (
             <p className="m-0">
-              This plugin is included with Buzz. Update Buzz to get its latest
+              This plugin is included with flkboard. Update flkboard to get its latest
               version.
             </p>
           ) : (

@@ -13,12 +13,12 @@ export const SIGN_IN_TIMED_OUT = "Sign-in timed out. Try again.";
 export function recoveryMessage(code: string) {
   if (code === "sign-in-timed-out") return SIGN_IN_TIMED_OUT;
   if (code === "storage-busy")
-    return "Secure storage is busy. Close another Buzz instance and try again.";
+    return "Secure storage is busy. Close another flkboard instance and try again.";
   // A record native can't decode, or (on Linux) duplicate keyring items: no
   // sign-in can compare and replace it. Sign out of Buzz deletes a damaged
   // record without reading it, but not duplicates, so it isn't offered here.
   if (code === "storage-corrupt")
-    return "Buzz can’t read its saved sign-in for this server, and signing in again may not replace it. If this keeps happening, contact support.";
+    return "flkboard can’t read its saved sign-in for this server, and signing in again may not replace it. If this keeps happening, contact support.";
   if (code.startsWith("storage-"))
     return "Sign-in could not access secure storage. Check your system’s credential permissions and try again.";
   if (code === "sign-in-canceled")
@@ -207,7 +207,7 @@ function Explanation({
       return (
         <p role="alert" className="text-body-sm text-danger">
           {mismatch
-            ? "This account is linked to a different Buzz identity. Keep this key until you have reviewed the identity link."
+            ? "This account is linked to a different flkboard identity. Keep this key until you have reviewed the identity link."
             : "Your account does not have access to this community. Contact its administrator."}
         </p>
       );
@@ -243,7 +243,7 @@ function Explanation({
     return (
       <p role="alert" className="text-body-sm text-danger">
         Buzz couldn’t confirm your organization sign-in for this community.{" "}
-        {asksAgain ? "Try again." : "Restart Buzz to try again."} If it keeps
+        {asksAgain ? "Try again." : "Restart flkboard to try again."} If it keeps
         happening, contact your administrator.
       </p>
     );
@@ -360,7 +360,7 @@ function SwitchAccount({
     <>
       <p role="alert" className="text-body-sm text-danger">
         {mismatch
-          ? `Your ${server} account (signed in as ${account}) is linked to a different Buzz identity. Keep this key until you have reviewed the link at ${new URL(authority.identityOrigin).host}, or switch to another ${server} account.`
+          ? `Your ${server} account (signed in as ${account}) is linked to a different flkboard identity. Keep this key until you have reviewed the link at ${new URL(authority.identityOrigin).host}, or switch to another ${server} account.`
           : `This community didn’t accept your ${server} account (signed in as ${account}).`}
       </p>
       {affects}
@@ -526,8 +526,8 @@ export function CommunityRefusalNotice({
   if (!identity || !state || !authority)
     return refusal === "sign-in" ? (
       <ToastNotice
-        title="This community needs a sign-in Buzz doesn’t support yet"
-        description="Ask the community’s admin which Buzz version or server to use."
+        title="This community needs a sign-in flkboard doesn’t support yet"
+        description="Ask the community’s admin which flkboard version or server to use."
       />
     ) : (
       <ToastNotice
@@ -550,7 +550,7 @@ export function CommunityRefusalNotice({
         {checkAgain}
       </ToastNotice>
     );
-  // Signing in again where Buzz still holds the refused session, or as
+  // Signing in again where flkboard still holds the refused session, or as
   // another account, both sign out of this server first.
   const action = switching ? (
     <SwitchProgress

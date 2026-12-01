@@ -72,7 +72,7 @@ function WebInspectorSettings() {
       <SettingsGroup>
         <SwitchPreferenceRow
           label="Allow Safari Web Inspector"
-          description="Safari can inspect this Buzz window, including its data. Turns off when you quit Buzz."
+          description="Safari can inspect this flkboard window, including its data. Turns off when you quit flkboard."
           checked={enabled}
           readOnly={changing}
           aria-busy={changing || undefined}
@@ -81,7 +81,7 @@ function WebInspectorSettings() {
       </SettingsGroup>
       {error && (
         <p role="alert" className="text-body-sm text-danger">
-          Buzz couldn’t change Web Inspector access. Try again.
+          flkboard couldn’t change Web Inspector access. Try again.
         </p>
       )}
     </section>
@@ -181,7 +181,7 @@ export function SecuritySettings({
         <EmptyState
           icon={<LockIcon />}
           title="No paired tools"
-          description="Run buzz auth desktop pair in a terminal to let a command-line tool use Buzz as you."
+          description="Run buzz auth desktop pair in a terminal to let a command-line tool use flkboard as you."
         />
       ) : (
         tools && (

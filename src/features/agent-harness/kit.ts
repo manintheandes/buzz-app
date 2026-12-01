@@ -77,11 +77,11 @@ export type HarnessKit = Readonly<{
     delivery: Delivery,
     scope: HarnessScope,
   ): Promise<HarnessConversation | undefined>;
-  /** Buzz's system prompt for the agent: the base prompt, its session model,
+  /** flkboard's system prompt for the agent: the base prompt, its session model,
    * `instructions`, its teams, its `core` memory and repositories folder.
    * The owner can change the base prompt's sections in Settings, so build it
    * again before each turn and give the session the new text when it differs.
-   * `tools: false` is for a session without the Buzz tools, whose final
+   * `tools: false` is for a session without the flkboard tools, whose final
    * message the harness posts as its reply. `conversation` is the one the
    * session is for: its prompt then has the sections a plugin replaced
    * there, for an agent type with `conversationSections`. */
@@ -109,7 +109,7 @@ export type HarnessKit = Readonly<{
   ): Promise<HarnessPrompt>;
   /** A watch's or timer's turn `text` with its routing context. */
   standalonePrompt(agent: AgentHandle, text: string): string;
-  /** Answers the agent's Buzz tools over MCP, for `Host.serveMcp`, acting in
+  /** Answers the agent's flkboard tools over MCP, for `Host.serveMcp`, acting in
    * `conversation`, or nowhere by default for a standalone turn. `read` gives
    * the file an upload names; without it, uploads of local files fail. */
   tools(
@@ -201,7 +201,7 @@ function advance(cursor: Cursor, newest: number, contextRoot?: string) {
 }
 
 const NO_TOOLS = `<buzz-tools-unavailable>
-This session has no Buzz tools: the tools named above, such as send and read, do not exist here. Your final message is posted as your reply in the conversation, so write it as that reply, and say there what you need from anyone.
+This session has no flkboard tools: the tools named above, such as send and read, do not exist here. Your final message is posted as your reply in the conversation, so write it as that reply, and say there what you need from anyone.
 </buzz-tools-unavailable>`;
 const CONVERSATION_READ_TIMEOUT_MS = 4_000;
 
@@ -512,7 +512,7 @@ export function harnessKit(sources: Sources): HarnessKit {
             memories: (slug) => {
               const found = reads();
               if (!found)
-                return Promise.reject(new Error("Buzz is not connected"));
+                return Promise.reject(new Error("flkboard is not connected"));
               return memoryReads.read(
                 found,
                 pubkey,

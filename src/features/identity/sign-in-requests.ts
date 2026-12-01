@@ -1,4 +1,4 @@
-// "Open Buzz" from the account pages (`buzz://sign-in`, sent after email
+// "Open flkboard" from the account pages (`buzz://sign-in`, sent after email
 // verification) asks first-run to sign in again. The browser keeps the account
 // session, so that sign-in finishes without a password. A request that arrives
 // before Welcome listens, such as the link that launched the app, waits briefly;

@@ -40,7 +40,7 @@ export type ProtectionRequest = ProtectionAction &
     runtime: string;
     policy: unknown;
   }>;
-/** A denial its provider explained, for Buzz to show people. */
+/** A denial its provider explained, for flkboard to show people. */
 export type ProtectionDenial = Readonly<{ allowed: false; reason: string }>;
 export type ProtectionProvider = Readonly<{
   /** Streaming admission. No total size limit is imposed by Buzz. The provider

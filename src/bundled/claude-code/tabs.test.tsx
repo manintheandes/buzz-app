@@ -2018,7 +2018,7 @@ it("leaves a missing copy to the provider dialog", async () => {
 });
 
 it("updates an outdated copy from the Settings row directly", async () => {
-  // Startup's own update leaves a copy below Buzz's minimum outdated when
+  // Startup's own update leaves a copy below flkboard's minimum outdated when
   // no newer release is published, so the row offers the update again.
   const { type } = installed({ version: "2.1.168" });
   await waitFor(() =>

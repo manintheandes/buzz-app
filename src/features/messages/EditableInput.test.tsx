@@ -4898,7 +4898,7 @@ it("rejects adding a recipient when retained duplicate mentions fill the limit",
   expect(h.input).toHaveValue(text);
 });
 
-it("toggles inline code, quote and code block with Slack's chords as well as Buzz's", async () => {
+it("toggles inline code, quote and code block with Slack's chords as well as flkboard's", async () => {
   vi.spyOn(navigator, "platform", "get").mockReturnValue("MacIntel");
   try {
     const h = mount();

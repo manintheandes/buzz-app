@@ -603,7 +603,7 @@ export type UsageObservation = Readonly<{
 /**
  * A snapshot of one harness session an agent ran on this device: all its
  * usage, its descendants' (subagents') included, so a consumer never adds a
- * child session again. `channelId` and `root` say where in Buzz it started,
+ * child session again. `channelId` and `root` say where in flkboard it started,
  * when the session records it.
  *
  * A snapshot without `gaps` is complete: it replaces whatever a consumer kept
@@ -1033,7 +1033,7 @@ export type Delivery<Config = unknown> = Readonly<{
    * stopped: true }` says the owner's Stop ended its turn. */
   workingUntil(done: PromiseLike<unknown>): void;
   /** Optional presentation evidence supplied by the harness, not inferred by the UI. */
-  /** `origin` is "buzz" only for a call the harness knows is a Buzz tool. */
+  /** `origin` is "buzz" only for a call the harness knows is a flkboard tool. */
   step?(tool: string, target?: string, origin?: StepOrigin): void;
   /** An identified real harness action on this request, not a replay or heartbeat.
    * Keep the same opaque ID on replay; do not include arguments or results.
@@ -1707,7 +1707,7 @@ function yours(identity: AgentIdentity, binding: Binding) {
 /** What Import can bring over, and the agents already in Yours. */
 export type FoundAgents = PortableAgents &
   Readonly<{ here: readonly string[] }>;
-/** What importing an old Buzz team did. Members that came are kept even when
+/** What importing an old flkboard team did. Members that came are kept even when
  * others, or the team itself, did not. */
 export type TeamPort = Readonly<{
   /** The team that was saved, including an existing team cleaned to zero
@@ -1881,7 +1881,7 @@ export type Agents = {
    * device only while such a plugin is on; with none, it is off for every
    * agent. */
   controlAttention(): void;
-  /** Adds a tool to every agent session in the app, beside the Buzz tools.
+  /** Adds a tool to every agent session in the app, beside the flkboard tools.
    * The tool acts as the agent, like the rest of a trusted plugin's code
    * acts as its owner. A session lists
    * the tools there are when it starts, and one that cannot take a changed
@@ -1973,8 +1973,8 @@ export type Agents = {
    * way: JSON `data` of at most 1 KB and an optional `tag`, which each
    * settings revision carries as ["note", pluginId, tag]. */
   setNote(agent: Agent, note: PluginNote | null): Promise<void>;
-  /** The Buzz side of a turn for an agent type a plugin brings: where a
-   * delivery goes, the bundled harnesses' prompts, the agent's Buzz tools as
+  /** The flkboard side of a turn for an agent type a plugin brings: where a
+   * delivery goes, the bundled harnesses' prompts, the agent's flkboard tools as
    * an MCP handler, and its replies. */
   readonly harness: HarnessKit;
   /** Host presentation for an agent type's tabs, available through injection. */
@@ -2126,7 +2126,7 @@ export type Agents = {
   /** Continues an unfinished hosted agent's setup. */
   finish(pubkey: string): Promise<Agent>;
   /** Identities earlier agent systems saved on this machine that are not
-   * Agents yet, old Buzz's teams with all their members, and which of those
+   * Agents yet, old flkboard's teams with all their members, and which of those
    * members are already in Yours. */
   portable(): Promise<FoundAgents>;
   /** Imports one as an agent of `type` in the selected community: an identity
@@ -2134,7 +2134,7 @@ export type Agents = {
    * new key with its name and picture. Either keeps whatever of its
    * instructions and workspace the type adopts; its other settings stay behind. */
   port(input: PortInput): Promise<Ported>;
-  /** Imports an old Buzz team from `portable`, as read now, into the selected
+  /** Imports an old flkboard team from `portable`, as read now, into the selected
    * community: each member not here yet as an agent of `type`, then the team's
    * copy there with every member here. A team imported before keeps its name,
    * instructions and members here. */
@@ -2999,7 +2999,7 @@ export class AgentsService extends Service implements Agents {
           const type = this.types().find((type) => type.key === agent.type);
           if (!type?.retire)
             throw new Error(
-              "This runtime cannot safely change protection while Buzz is open",
+              "This runtime cannot safely change protection while flkboard is open",
             );
           await this.runners.retype(agent.key, agent.name, async () => {
             if (policy !== null)
@@ -4654,7 +4654,7 @@ export class AgentsService extends Service implements Agents {
       typeof tool.call !== "function"
     )
       throw new Error(
-        "Agent tools need a lowercase name no Buzz tool has, a description, a JSON object inputSchema and call",
+        "Agent tools need a lowercase name no flkboard tool has, a description, a JSON object inputSchema and call",
       );
     // Reserved from registration, not activation: plugins starting together
     // are not active yet, and the second to take a name must fail.
@@ -4774,7 +4774,7 @@ export class AgentsService extends Service implements Agents {
       )
     )
       throw new Error(
-        "Attention command sources are built into Buzz. Update the Attention UI plugin.",
+        "Attention command sources are built into flkboard. Update the Attention UI plugin.",
       );
     if (
       !plugin ||
@@ -5320,16 +5320,16 @@ export class AgentsService extends Service implements Agents {
     scopes: readonly ExternalScope[],
   ) {
     if (this.ctx.pluginOwner?.id !== "buzz.agents")
-      throw new Error("Authorize external apps in Buzz.");
+      throw new Error("Authorize external apps in flkboard.");
     const host = this.ctx.host;
     if (!host?.serveMcp)
-      throw new Error("External connections require Buzz desktop.");
+      throw new Error("External connections require flkboard desktop.");
     // A run's handle: the app acts as the agent itself, with its settings,
     // plugin requests and handoff, not as a plugin acting through it. Its
     // wakes say they came from the app, not from the agent's conversations.
     const run = this.runners.handle(key, undefined, true);
     if (!run)
-      throw new Error("This agent is not running in this copy of Buzz.");
+      throw new Error("This agent is not running in this copy of flkboard.");
     // Workspace filing is for local turns, not an external app's run authority.
     const { workspaces: _, ...external } = run;
     const { handoff } = external;
@@ -5378,7 +5378,7 @@ export class AgentsService extends Service implements Agents {
           .selectable.some((agent) => agent.pubkey === handle.pubkey)
       )
         throw new Error(
-          "The external connection has ended. Authorize the external app again in Buzz.",
+          "The external connection has ended. Authorize the external app again in flkboard.",
         );
     };
     const changed = () => {
@@ -5462,7 +5462,7 @@ export class AgentsService extends Service implements Agents {
                       JSON.stringify(scopes))
                 )
                   throw new Error(
-                    "Buzz approval does not match the selected identity and access.",
+                    "flkboard approval does not match the selected identity and access.",
                   );
                 return authorize(nativeRequest);
               },
@@ -6373,7 +6373,7 @@ export class AgentsService extends Service implements Agents {
         continue;
       }
       if (!listed.has(member.pubkey)) {
-        failed.push({ name, error: "No longer available in old Buzz" });
+        failed.push({ name, error: "No longer available in old flkboard" });
         continue;
       }
       // Checked with no wait before the import starts.
@@ -6413,7 +6413,7 @@ export class AgentsService extends Service implements Agents {
     if (home) {
       try {
         // An existing synced team keeps its name and instructions; a new one
-        // takes the local copy's edits over old Buzz's text.
+        // takes the local copy's edits over old flkboard's text.
         await this.changeSyncedTeam(
           home,
           {
@@ -6842,7 +6842,7 @@ export class AgentsService extends Service implements Agents {
       this.sessionState(key, place) === "unavailable"
     )
       throw new Error(
-        "Use session controls in the Buzz app that runs this agent.",
+        "Use session controls in the flkboard app that runs this agent.",
       );
     await this.runners.control(key, async () => {
       const current = shown();
@@ -7752,7 +7752,7 @@ export class AgentsService extends Service implements Agents {
       }
     if (failed.length)
       throw new Error(
-        `${identity.name} was deleted, but Buzz couldn't clear it as your Bestie in ${failed.join(", ")}. Open Bestie to choose another.`,
+        `${identity.name} was deleted, but flkboard couldn't clear it as your Bestie in ${failed.join(", ")}. Open Bestie to choose another.`,
       );
   }
   /** Archives the config channel in the agent's home community, which it is
@@ -8045,7 +8045,7 @@ export class AgentsService extends Service implements Agents {
         throw new Error(
           error instanceof UnattestedProfile
             ? `${agent.name} wasn't deleted: this community archives it only when its profile names you as its owner, and only its provider can publish that profile.`
-            : `${agent.name} wasn't deleted: Buzz couldn't archive it in this community. Delete it again.`,
+            : `${agent.name} wasn't deleted: flkboard couldn't archive it in this community. Delete it again.`,
         );
       }
       try {
@@ -8076,7 +8076,7 @@ export class AgentsService extends Service implements Agents {
         await handOnMainAgent(binding.session, pubkey);
       } catch {
         throw new Error(
-          `${agent.name} was deleted, but Buzz couldn't clear it as your Bestie. Open Bestie to choose another.`,
+          `${agent.name} was deleted, but flkboard couldn't clear it as your Bestie. Open Bestie to choose another.`,
         );
       }
     });

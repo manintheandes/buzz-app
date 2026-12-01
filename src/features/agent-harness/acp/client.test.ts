@@ -235,7 +235,7 @@ afterEach(() => {
 });
 
 describe("starting a harness", () => {
-  it("passes the plugin's argv unchanged, with the Buzz identity removed last", async () => {
+  it("passes the plugin's argv unchanged, with the flkboard identity removed last", async () => {
     const harness = fakeHarness();
     await start(harness, {
       args: ["cursor-agent", "acp", "--model", "x y"],
@@ -256,13 +256,13 @@ describe("starting a harness", () => {
     });
   });
 
-  it("refuses a harness that cannot take Buzz tools over HTTP MCP", async () => {
+  it("refuses a harness that cannot take flkboard tools over HTTP MCP", async () => {
     for (const http of [false, undefined, "yes"]) {
       const harness = fakeHarness({
         capabilities: { mcpCapabilities: { http } },
       });
       await expect(start(harness)).rejects.toThrow(
-        "This Harness cannot reach Buzz tools (no HTTP MCP support)",
+        "This Harness cannot reach flkboard tools (no HTTP MCP support)",
       );
       expect(harness.started[0]?.killed).toBe(true);
     }
@@ -288,7 +288,7 @@ describe("starting a harness", () => {
     await vi.advanceTimersByTimeAsync(1);
     await starting;
     expect(failure).toEqual(
-      new Error("This Harness cannot reach Buzz tools (no HTTP MCP support)"),
+      new Error("This Harness cannot reach flkboard tools (no HTTP MCP support)"),
     );
     expect(given?.running).toBe(true);
   });
@@ -590,14 +590,14 @@ describe("a session without hooks", () => {
   it("leads the first prompt with the instructions, once, when ACP's systemPrompt is not advertised", async () => {
     const harness = fakeHarness();
     const acp = await start(harness);
-    const session = await acp.open({ cwd: "/work", systemPrompt: "Be Buzz." });
+    const session = await acp.open({ cwd: "/work", systemPrompt: "Be flkboard." });
     const [opened] = harness.sent("session/new");
     expect(opened?.params).not.toHaveProperty("systemPrompt");
     expect(opened?.params).not.toHaveProperty("_meta");
     await session.send("first");
     await session.send("second");
     expect(harness.turns.map((turn) => turn.text)).toEqual([
-      "Be Buzz.\n\nfirst",
+      "Be flkboard.\n\nfirst",
       "second",
     ]);
   });
@@ -605,14 +605,14 @@ describe("a session without hooks", () => {
   it("keeps the instructions for the next prompt when the first is rejected", async () => {
     const harness = fakeHarness({ rejectPrompts: 1 });
     const acp = await start(harness);
-    const session = await acp.open({ cwd: "/work", systemPrompt: "Be Buzz." });
+    const session = await acp.open({ cwd: "/work", systemPrompt: "Be flkboard." });
     await expect(session.send("first")).resolves.toMatchObject({
       ok: false,
       error: "Sign in first",
     });
     await expect(session.send("second")).resolves.toMatchObject({ ok: true });
     expect(harness.turns.map((turn) => turn.text)).toEqual([
-      "Be Buzz.\n\nsecond",
+      "Be flkboard.\n\nsecond",
     ]);
   });
 
@@ -624,10 +624,10 @@ describe("a session without hooks", () => {
       },
     });
     const acp = await start(harness);
-    const session = await acp.open({ cwd: "/work", systemPrompt: "Be Buzz." });
+    const session = await acp.open({ cwd: "/work", systemPrompt: "Be flkboard." });
     expect(harness.sent("session/new")[0]?.params?.systemPrompt).toEqual({
       mode: "append",
-      content: [{ type: "text", text: "Be Buzz." }],
+      content: [{ type: "text", text: "Be flkboard." }],
     });
     await session.send("first");
     expect(harness.turns.map((turn) => turn.text)).toEqual(["first"]);
@@ -764,7 +764,7 @@ describe("a session without hooks", () => {
     await expect(done).resolves.toMatchObject({ ok: false });
   });
 
-  it("gives each Buzz tool call its session's context size", async () => {
+  it("gives each flkboard tool call its session's context size", async () => {
     const fake = fakeGoose({ hold: true });
     const sizes: (number | undefined)[] = [];
     const handler: ToolServer = async (_conversation, message, _signal, n) => {
@@ -920,7 +920,7 @@ describe("resuming a saved session", () => {
     const acp = await start(harness, {}, hooks);
     const first = await acp.open({
       cwd: "/work",
-      systemPrompt: "Be Buzz.",
+      systemPrompt: "Be flkboard.",
       tools,
     });
     await acp.close(first);
@@ -933,7 +933,7 @@ describe("resuming a saved session", () => {
     try {
       const session = await acp.open({
         cwd: "/work",
-        systemPrompt: "Be Buzz.",
+        systemPrompt: "Be flkboard.",
         title: "A new title",
         named,
         tools,
@@ -967,7 +967,7 @@ describe("resuming a saved session", () => {
       expect(systemPrompt).toHaveBeenCalledExactlyOnceWith(
         acp,
         first.id,
-        "Be Buzz.",
+        "Be flkboard.",
         undefined,
         undefined,
       );
@@ -981,7 +981,7 @@ describe("resuming a saved session", () => {
     const acp = await start(harness);
     const session = await acp.open({
       cwd: "/work",
-      systemPrompt: "Be Buzz.",
+      systemPrompt: "Be flkboard.",
       load: "saved-1",
     });
     await session.send("next");
@@ -1022,7 +1022,7 @@ describe("resuming a saved session", () => {
     });
     const acp = await start(harness);
     await expect(
-      acp.open({ cwd: "/work", systemPrompt: "Be Buzz.", load: "saved-1" }),
+      acp.open({ cwd: "/work", systemPrompt: "Be flkboard.", load: "saved-1" }),
     ).rejects.toThrow(
       "This Harness cannot resume a session with its system prompt",
     );

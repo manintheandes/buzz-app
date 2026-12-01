@@ -347,7 +347,7 @@ const gone = (error: unknown) => {
   throw error;
 };
 
-/** The agent's Buzz sessions in its workspace's Claude Code history, active
+/** The agent's flkboard sessions in its workspace's Claude Code history, active
  * since `since`. `saved` are the session ids this app saved for it, and
  * `standalone` those it recorded for its one-off turns. */
 export async function readUsage(

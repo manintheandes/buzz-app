@@ -67,7 +67,7 @@ vi.mock("../bundled/readmes", () => ({
       "buzz.channels",
       "# Channels\n\nHold conversations.\n\n## Getting started\n\n- Read [the spec](../mentions/README.md) or [the site](https://example.com).\n- <b>Raw</b> markup is dropped.\n",
     ],
-    ["example.helper", "# Helper\n\nNot from Buzz.\n"],
+    ["example.helper", "# Helper\n\nNot from flkboard.\n"],
   ]),
 }));
 
@@ -146,7 +146,7 @@ const pluginState = {
 const communityState = {
   status: "ready",
   viewer: "ab".repeat(32),
-  profile: { name: "Buzz User", picture: "" },
+  profile: { name: "flkboard User", picture: "" },
   memberships: [{ id: "primary", name: "Primary" }],
   selected: "primary",
   sync: { known: [], outbox: [] },
@@ -271,7 +271,7 @@ it.each([false, true])("groups plugins (Essentials=%s)", async (essentials) => {
               id: "buzz.channels",
               name: "Channels",
               apiVersion: 1,
-              description: "Navigate channels and hold conversations in Buzz.",
+              description: "Navigate channels and hold conversations in flkboard.",
               discovery: {
                 category: "communication",
                 ...(essentials ? { tags: ["Essentials"] } : {}),
@@ -289,7 +289,7 @@ it.each([false, true])("groups plugins (Essentials=%s)", async (essentials) => {
               id: "buzz.codex",
               name: "Codex",
               apiVersion: 1,
-              description: "Run local Codex coding agents in Buzz.",
+              description: "Run local Codex coding agents in flkboard.",
               discovery: {
                 category: "agents",
                 ...(essentials ? { tags: ["Essentials"] } : {}),
@@ -307,7 +307,7 @@ it.each([false, true])("groups plugins (Essentials=%s)", async (essentials) => {
               id: "example.invoices",
               name: "Invoices",
               apiVersion: 1,
-              description: "Reconcile invoices without leaving Buzz.",
+              description: "Reconcile invoices without leaving flkboard.",
               discovery: { category: "finance", tags: ["Essentials"] },
             },
             source: "external",
@@ -445,9 +445,9 @@ it.each([false, true])("groups plugins (Essentials=%s)", async (essentials) => {
     }),
   ).toBeEnabled();
   expect(content).toHaveTextContent(
-    "Navigate channels and hold conversations in Buzz.",
+    "Navigate channels and hold conversations in flkboard.",
   );
-  expect(content).toHaveTextContent("Run local Codex coding agents in Buzz.");
+  expect(content).toHaveTextContent("Run local Codex coding agents in flkboard.");
   expect(
     within(content).getByRole("button", { name: "View Voice Notes details" }),
   ).toHaveAttribute("data-enabled", "true");
@@ -467,7 +467,7 @@ it.each([false, true])("groups plugins (Essentials=%s)", async (essentials) => {
   expect(within(other as HTMLElement).getByText("Invoices")).toBeVisible();
   expect(
     within(other as HTMLElement).getByText(
-      "Reconcile invoices without leaving Buzz.",
+      "Reconcile invoices without leaving flkboard.",
     ),
   ).toBeVisible();
   expect(
@@ -602,7 +602,7 @@ it("opens each plugin's existing metadata and controls in a detail aside", () =>
   fireEvent.error(artwork);
   expect(bundledCard.querySelector("img")).toBeNull();
   expect(bundledCard.querySelectorAll("svg")).toHaveLength(3);
-  expect(within(bundledCard).queryByText("Buzz")).toBeNull();
+  expect(within(bundledCard).queryByText("flkboard")).toBeNull();
   expect(
     within(bundledCard).getByText("Channels").nextElementSibling,
   ).toHaveAttribute("aria-hidden", "true");
@@ -620,10 +620,10 @@ it("opens each plugin's existing metadata and controls in a detail aside", () =>
   expect(bundled.parentElement).toContainElement(
     screen.getByRole("navigation", { name: "Settings sections" }),
   );
-  expect(within(bundled).queryByText("Buzz")).toBeNull();
+  expect(within(bundled).queryByText("flkboard")).toBeNull();
   expect(within(bundled).getByText("buzz.channels")).toBeVisible();
   expect(within(bundled).queryByText("Signature")).toBeNull();
-  const badge = within(bundled).getByText("Made by Buzz");
+  const badge = within(bundled).getByText("Made by flkboard");
   expect(badge).toBeVisible();
   expect(badge.parentElement?.parentElement).toContainElement(
     within(bundled).getByRole("heading", { name: "Channels" }),
@@ -701,7 +701,7 @@ it("opens each plugin's existing metadata and controls in a detail aside", () =>
     expect(within(external).getByText(value)).toBeVisible();
   expect(within(external).getAllByText("publisher-public-key")).toHaveLength(2);
   expect(within(external).getByText("Installed")).toBeVisible();
-  expect(within(external).queryByText("Made by Buzz")).toBeNull();
+  expect(within(external).queryByText("Made by flkboard")).toBeNull();
   expect(within(external).getByText("tasks")).toBeVisible();
   expect(within(external).queryByText("Essentials")).toBeNull();
 
@@ -1981,7 +1981,7 @@ it("lands on the list when Close dismisses addressed details", () => {
   expect(shown()).toBeNull();
 });
 
-it("keeps the plugin Open in Buzz shows when the import's dismissal lands later", async () => {
+it("keeps the plugin Open in flkboard shows when the import's dismissal lands later", async () => {
   const { visit, land, entry, shown, stored, onPluginImportClosed } =
     pluginHost(linkedImport("buzz.codex"), { entryId: "p1" });
   visit("plugins", { entryId: "p2", pluginImport: imported });
@@ -1989,13 +1989,13 @@ it("keeps the plugin Open in Buzz shows when the import's dismissal lands later"
   onPluginImportClosed.mockImplementation(() =>
     setTimeout(() => land("plugins", { entryId: "p1", traversal: true })),
   );
-  fireEvent.click(await screen.findByRole("button", { name: "Open in Buzz" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Open in flkboard" }));
   await waitFor(() => expect(entry()).toBe("p1"));
   expect(shown()).toBe("Codex");
   expect(stored("p1")).toBe("buzz.codex");
 });
 
-it("records the plugin Open in Buzz shows on the visit replacing its import", async () => {
+it("records the plugin Open in flkboard shows on the visit replacing its import", async () => {
   const { visit, land, shown, stored, onPluginImportClosed } = pluginHost(
     linkedImport("buzz.codex"),
     { entryId: "i1", pluginImport: imported },
@@ -2004,7 +2004,7 @@ it("records the plugin Open in Buzz shows on the visit replacing its import", as
   onPluginImportClosed.mockImplementation(() =>
     land("plugins", { entryId: "p2" }),
   );
-  fireEvent.click(await screen.findByRole("button", { name: "Open in Buzz" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Open in flkboard" }));
   await waitFor(() => expect(shown()).toBe("Codex"));
   expect(stored("p2")).toBe("buzz.codex");
   visit("appearance", { entryId: "s3" });
@@ -2613,7 +2613,7 @@ it.each(["primary", null])(
       ...(selected
         ? [undefined, "Community", "Community admin"]
         : ["Personal space"]),
-      "Buzz",
+      "flkboard",
       "Plugins",
       "Communities",
     ]);
@@ -2686,7 +2686,7 @@ it("renders a bundled plugin's README below its status, never an external one's"
   const summary = within(bundled).getByText("One-line description.");
   expect(summary).toBeVisible();
   expect(summary.parentElement).toContainElement(
-    within(bundled).getByText("Made by Buzz"),
+    within(bundled).getByText("Made by flkboard"),
   );
   expect(within(about).getByText("Hold conversations.")).toBeVisible();
   expect(
@@ -2706,7 +2706,7 @@ it("renders a bundled plugin's README below its status, never an external one's"
     name: "Helper details",
   });
   expect(within(external).queryByRole("heading", { name: "About" })).toBeNull();
-  expect(within(external).queryByText("Not from Buzz.")).toBeNull();
+  expect(within(external).queryByText("Not from flkboard.")).toBeNull();
   expect(within(external).getByText("One-line description.")).toBeVisible();
 });
 
@@ -3331,7 +3331,7 @@ it.each([true, false])(
         name: "Community sign-ins",
       });
       // The section keeps its place below the identity badge (#1424).
-      const badge = screen.getByRole("region", { name: "Your Buzz ID" });
+      const badge = screen.getByRole("region", { name: "Your flkboard ID" });
       expect(
         badge.compareDocumentPosition(heading) &
           Node.DOCUMENT_POSITION_FOLLOWING,

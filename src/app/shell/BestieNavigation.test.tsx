@@ -339,8 +339,8 @@ it("offers first-agent creation, then shows the exact Bestie in navigation and s
     "squircle",
   );
   expect(pollenRow.querySelector("[data-status]")).toBeNull();
-  await userEvent.click(screen.getByRole("button", { name: "Search Buzz" }));
-  const dialog = screen.getByRole("dialog", { name: "Search Buzz" });
+  await userEvent.click(screen.getByRole("button", { name: "Search flkboard" }));
+  const dialog = screen.getByRole("dialog", { name: "Search flkboard" });
   const pollenSearch = within(dialog).getByRole("option", {
     name: /Pollen.*Bestie/,
   });
@@ -348,7 +348,7 @@ it("offers first-agent creation, then shows the exact Bestie in navigation and s
     "src",
     portrait.preview,
   );
-  const search = within(dialog).getByRole("combobox", { name: "Search Buzz" });
+  const search = within(dialog).getByRole("combobox", { name: "Search flkboard" });
   await userEvent.type(search, "Pollen");
   expect(
     within(dialog).getByRole("option", { name: /Pollen.*Bestie/ }),

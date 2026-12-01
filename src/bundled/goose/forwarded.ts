@@ -26,7 +26,7 @@ export const NOT_KEPT =
 export const NOT_STOPPED =
   "goose didn't stop after the turn; this conversation waits until it has.";
 export const NOT_CLOSED =
-  "Buzz couldn't confirm the agent gateway closed this turn's forwarding.";
+  "flkboard couldn't confirm the agent gateway closed this turn's forwarding.";
 
 export type GatewayProvider = "databricks" | "databricks_v2";
 
@@ -45,7 +45,7 @@ export type ForwardedTurn = Readonly<{
   /** The resolved provider, even when ACP inherits the configured choice. */
   provider: GatewayProvider;
   choice: () => Choice;
-  /** The conversation (or one-off label) its Buzz tools act for. */
+  /** The conversation (or one-off label) its flkboard tools act for. */
   conversation: string;
   title?: string;
   /** Keys goose indexes a new session by, so its conversation finds it. */

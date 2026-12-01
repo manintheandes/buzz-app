@@ -657,7 +657,7 @@ it("opens the side panel with the type's tabs and the app's Settings and Memory 
   );
 });
 
-it("opens memory Buzz links in their community and rejects a retired page's callback", async () => {
+it("opens memory flkboard links in their community and rejects a retired page's callback", async () => {
   const user = userEvent.setup();
   const viewer = "f".repeat(64),
     channelId = "11111111-1111-4111-8111-111111111111",
@@ -1274,7 +1274,7 @@ it("saves a reviewed provider change with the destination settings", async () =>
     "ThinkingDropped",
   );
   expect(dialog).toHaveTextContent(
-    "Your agent will continue the conversation in Buzz.",
+    "Your agent will continue the conversation in flkboard.",
   );
   expect(dialog).toHaveTextContent("Anything Echo left running will stop.");
   expect(dialog).toHaveTextContent(
@@ -1420,7 +1420,7 @@ it("imports an earlier agent as the chosen type and shows it in Your agents", as
   );
   const list = await screen.findByRole("region", { name: "Agents to import" });
   // Names are unique here, so each card shows only where it comes from.
-  expect(within(list).getAllByText("Buzz (Legacy)")).toHaveLength(2);
+  expect(within(list).getAllByText("flkboard (Legacy)")).toHaveLength(2);
   expect(within(list).queryByText(/npub/)).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Import as Echo, Bea" }));
   expect(agents.port).toHaveBeenCalledWith({
@@ -2030,7 +2030,7 @@ it("tells same-named agents to import apart by their keys", async () => {
     await screen.findByRole("button", { name: /Import them now/ }),
   );
   const list = await screen.findByRole("region", { name: "Agents to import" });
-  expect(within(list).getByText("Buzz (Legacy)")).toBeInTheDocument();
+  expect(within(list).getByText("flkboard (Legacy)")).toBeInTheDocument();
   expect(within(list).getAllByText(/^Buzz \(Legacy\) · npub…/)).toHaveLength(2);
 });
 
@@ -2380,7 +2380,7 @@ it.each([
   "keeps %s import diagnostics reachable after incomplete discovery",
   async (tab, menu, entry, partialResult) => {
     const user = userEvent.setup();
-    const warning = "Couldn't read Buzz (Legacy) agents.";
+    const warning = "Couldn't read flkboard (Legacy) agents.";
     const { agents } = setup([agent("Ada", 1)], {
       found: [],
       warnings: [warning],
@@ -2472,7 +2472,7 @@ it("offers first-run import diagnostics after discovery fails", async () => {
 
 it("offers import diagnostics to a first-time owner after warning-only discovery", async () => {
   const user = userEvent.setup();
-  const warning = "Couldn't read Buzz (Legacy) agents.";
+  const warning = "Couldn't read flkboard (Legacy) agents.";
   const { agents } = setup([], { found: [], warnings: [warning] });
   await act(async () => {
     await agents.portable.mock.results[0]?.value;
@@ -2481,7 +2481,7 @@ it("offers import diagnostics to a first-time owner after warning-only discovery
     name: /Check for agents to import/,
   });
   expect(
-    screen.queryByText("You have agents in Buzz (Legacy)."),
+    screen.queryByText("You have agents in flkboard (Legacy)."),
   ).not.toBeInTheDocument();
   await user.click(entry);
   const dialog = screen.getByRole("dialog", { name: "Import an agent" });
@@ -2492,7 +2492,7 @@ it("offers import diagnostics to a first-time owner after warning-only discovery
   expect(agents.port).not.toHaveBeenCalled();
 });
 
-it("imports an old Buzz agent as the type chosen on its button", async () => {
+it("imports an old flkboard agent as the type chosen on its button", async () => {
   const user = userEvent.setup();
   const { agents, types } = setup([]);
   types.push({
@@ -2617,7 +2617,7 @@ it("lists old teams with how many members are here, and imports one as a team", 
   expect(within(teams).getByText("Night Shift")).toBeInTheDocument();
   // Cy is here already; Bea is still listed as an agent.
   expect(
-    within(teams).getByText("2 members · 1 already here · Buzz (Legacy)"),
+    within(teams).getByText("2 members · 1 already here · flkboard (Legacy)"),
   ).toBeInTheDocument();
   await user.click(
     screen.getByRole("button", { name: "Import as Echo, team Night Shift" }),
@@ -2648,7 +2648,7 @@ it("counts no member of a team as here when they were imported into another comm
   await openImport(user);
   const teams = await screen.findByRole("region", { name: "Teams to import" });
   expect(
-    within(teams).getByText("2 members · Buzz (Legacy)"),
+    within(teams).getByText("2 members · flkboard (Legacy)"),
   ).toBeInTheDocument();
   expect(within(teams).queryByText(/already here/)).not.toBeInTheDocument();
   expect(
@@ -2743,7 +2743,7 @@ it("keeps Import open and names each part of a team import that did not come", a
     "Imported team Late Shift with Bea. Couldn't import Cy: Keychain access was denied.",
   );
   expect(
-    screen.getByText("2 members · 1 already here · Buzz (Legacy)"),
+    screen.getByText("2 members · 1 already here · flkboard (Legacy)"),
   ).toBeInTheDocument();
   await user.click(importTeam);
   onImport();
@@ -2777,7 +2777,7 @@ it("neither counts nor adds a member another account on this device has", async 
   await openImport(user);
   const teams = await screen.findByRole("region", { name: "Teams to import" });
   expect(
-    within(teams).getByText("2 members · Buzz (Legacy)"),
+    within(teams).getByText("2 members · flkboard (Legacy)"),
   ).toBeInTheDocument();
   await user.click(
     within(teams).getByRole("button", {
@@ -2828,7 +2828,7 @@ it("makes a team of chosen agents and lists it with its members", async () => {
   agents.teamSync.mockReturnValue({ local: "failed" });
   act(() => notify());
   expect(form).toHaveTextContent(
-    "Only on this Mac. Moving it to the community failed; Buzz will try again.",
+    "Only on this Mac. Moving it to the community failed; flkboard will try again.",
   );
   await user.click(screen.getByRole("button", { name: "Delete team" }));
   let dialog = await screen.findByRole("alertdialog", { name: "Delete Crew?" });
@@ -3902,7 +3902,7 @@ it("offers importing first agents only when there are some to import", async () 
   setup([]);
   const tile = await screen.findByRole("button", { name: /Import them now/ });
   // Agents show by picture alone; one without a picture shows its initial.
-  expect(tile).toHaveTextContent("You have agents in Buzz (Legacy).");
+  expect(tile).toHaveTextContent("You have agents in flkboard (Legacy).");
   expect(tile).not.toHaveTextContent("Ada");
   expect(
     tile.querySelectorAll("[data-avatar-stack] > [data-avatar-shape]"),
@@ -3995,7 +3995,7 @@ it("tells a browser's Import an agent that agents run in the desktop app", async
   const dialog = await screen.findByRole("dialog", { name: "Import an agent" });
   expect(
     within(dialog).getByText(
-      "Agents runs in the desktop app. Open Buzz there to import one.",
+      "Agents runs in the desktop app. Open flkboard there to import one.",
     ),
   ).toBeVisible();
   // The page behind it says the same.

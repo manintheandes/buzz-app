@@ -707,7 +707,7 @@ it("reuses a transcript for the same frozen records and scope", () => {
   ).not.toBe(first);
 });
 
-it("shows a Buzz message a remote tool posted as the agent's reply", () => {
+it("shows a flkboard message a remote tool posted as the agent's reply", () => {
   const call = (id: string, title: string, status: string, text?: string) =>
     update("tool_call_update", {
       toolCallId: id,
@@ -899,13 +899,13 @@ it.each([
   ["buzz: channel_list", "List channels"],
   ["  mcp__buzz__read\n", "Read messages"],
   ["buzz: send", "Send message"],
-])("titles the Buzz tool in %j", (title, expected) => {
+])("titles the flkboard tool in %j", (title, expected) => {
   expect(buzzToolTitle({ title, kind: "other" })).toBe(expected);
   expect(buzzToolTitle({ title, kind: "" })).toBe(expected);
 });
 
 it.each([
-  // Another server's tool that shares a Buzz tool's name.
+  // Another server's tool that shares a flkboard tool's name.
   "mcp__other__read",
   "mcp__buzz_extra__read",
   "other__send",

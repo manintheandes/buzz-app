@@ -83,7 +83,7 @@ const SCOPES = [
 
 type Choice = Readonly<{ provider: string; model: string }>;
 
-/** Marks for the providers Buzz has one for, by Pi's provider ID. */
+/** Marks for the providers flkboard has one for, by Pi's provider ID. */
 const PROVIDER_ICONS: ReadonlyMap<string, DefinedIcon> = new Map([
   ["anthropic", ClaudeLogoIcon],
   ["openai", OpenAILogoIcon],
@@ -168,7 +168,7 @@ const modelless = (
   choice: Choice,
   defaults: Providers["defaults"] | undefined,
 ) => Boolean(defaults && !choice.model && !defaultModel(choice, defaults));
-/** The provider a choice runs on, once Pi's providers are known, when Buzz's
+/** The provider a choice runs on, once Pi's providers are known, when flkboard's
  * Pi doesn't have it: not built in, and added by no Pi package Buzz loaded. */
 const unknownProvider = (choice: Choice, providers: Providers | undefined) => {
   const id = choice.provider || providers?.defaults.provider;
@@ -264,7 +264,7 @@ export function createTabs({
             ? { error: listing.error }
             : unknown
               ? {
-                  error: `${unknown} isn't one of Pi's built-in providers, and no Pi package Buzz loaded adds it. Choose another.`,
+                  error: `${unknown} isn't one of Pi's built-in providers, and no Pi package flkboard loaded adds it. Choose another.`,
                 }
               : listing.status === "loading" && !providers
                 ? { description: "Loading Pi's providers…" }

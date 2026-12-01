@@ -199,7 +199,7 @@ export function LinkLabel({
     else if (kind === "message") label = "Message";
     else if (kind === "thread") label = "Thread";
     else if (kind === "plugin") label = "Plugin";
-    else if (kind === "buzz") label = "Buzz";
+    else if (kind === "buzz") label = "flkboard";
   }
   // The channel icon already supplies the visual hash.
   if (kind === "channel" && label.startsWith("#")) label = label.slice(1);

@@ -126,7 +126,7 @@ export function MessageLink({
   const [previewOpen, setPreviewOpen] = useState(false);
   const [description, setDescription] = useState<string>();
   const [accessibleName, setAccessibleName] = useState<string>();
-  // A renderer's own hover card, such as an agent card's Add to Buzz.
+  // A renderer's own hover card, such as an agent card's Add to flkboard.
   const [offered, setOffered] = useState<LinkPreview>();
   const offeredAction = useRef<HTMLDivElement>(null);
   if (!active && previewOpen) setPreviewOpen(false);
@@ -551,7 +551,7 @@ export function MessageLink({
         />
       )}
       {unavailable && (
-        <span role="status"> This Buzz link couldn’t be opened here.</span>
+        <span role="status"> This flkboard link couldn’t be opened here.</span>
       )}
     </>
   );

@@ -26,12 +26,12 @@ declare global {
   }
 }
 
-/** Shows "Buzz couldn’t open", which needs nothing from this bundle, when
+/** Shows "flkboard couldn’t open", which needs nothing from this bundle, when
  * startup throws or React unmounts the app after an error no boundary caught
- * before its launch ended; "Buzz stopped working" when React unmounts it after
+ * before its launch ended; "flkboard stopped working" when React unmounts it after
  * the launch ended. */
 export function showStartupFailure(error: unknown, detail?: string) {
-  console.error("Buzz could not start or continue", error);
+  console.error("flkboard could not start or continue", error);
   window.__buzzStartup?.failed(error, detail);
 }
 

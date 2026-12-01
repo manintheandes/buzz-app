@@ -34,7 +34,7 @@ it("hands over the whole Canvas, naming the folders it works in", () => {
   expect(section).toContain(
     "not your own workspace: `~/app`, `~/trees`. To change files there, follow this Canvas's rule for them, or your working location rule when it gives none; your workspace keeps your notes.",
   );
-  // The block's rule, without the lines that only Buzz reads.
+  // The block's rule, without the lines that only flkboard reads.
   expect(section).toContain("create a new worktree under `~/trees`");
   expect(section).not.toContain("buzz-session-workspace");
   expect(section).toContain("\n\nUse tokens.\n</workspace-canvas>");

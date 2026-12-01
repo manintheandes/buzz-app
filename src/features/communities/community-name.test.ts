@@ -20,7 +20,7 @@ describe("communityName", () => {
   it("keeps a custom name and ignores placeholder names", () => {
     const host = "foo.communities.example.org";
     expect(communityName("Garden Club", host)).toBe("Garden Club");
-    expect(communityName("Buzz Relay", host)).toBe("foo");
+    expect(communityName("flkboard Relay", host)).toBe("foo");
     expect(communityName(host, host)).toBe("foo");
     expect(communityName("  ", host)).toBe("foo");
   });

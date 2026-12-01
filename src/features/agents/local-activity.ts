@@ -17,7 +17,7 @@ export type WorkOutcome = Readonly<{
   error?: string;
   stopped?: true;
 }>;
-/** Where a step's tool comes from, when its harness can tell: the Buzz
+/** Where a step's tool comes from, when its harness can tell: the flkboard
  * server. Any other tool has none. */
 export type StepOrigin = "buzz";
 /** A harness step: its own tool name and, when known, what it acts on and

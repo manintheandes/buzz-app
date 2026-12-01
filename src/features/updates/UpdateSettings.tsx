@@ -78,7 +78,7 @@ export function UpdateSettings({
     available: "Preparing update…",
     downloading: "Downloading update…",
     installing: "Installing update…",
-    ready: "Ready to install. Buzz will restart.",
+    ready: "Ready to install. flkboard will restart.",
     error: "",
   };
   const label =

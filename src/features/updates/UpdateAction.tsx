@@ -13,8 +13,8 @@ export function UpdateAction({ updates }: { updates: Updates }) {
   if (state !== "ready" && state !== "installing") return null;
   const label =
     state === "ready"
-      ? "Update ready. Restart Buzz to install"
-      : "Updating Buzz";
+      ? "Update ready. Restart flkboard to install"
+      : "Updating flkboard";
   return (
     <Button
       type="button"

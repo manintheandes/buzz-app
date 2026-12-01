@@ -78,7 +78,7 @@ const KINDS: Record<string, string> = {
 /** A person's display name, if known. */
 type Names = (pubkey: string) => string | undefined;
 
-/** The suffix Buzz ends a fallback wake's prompt with, naming the turn only so
+/** The suffix flkboard ends a fallback wake's prompt with, naming the turn only so
  * its notice shows beside it: never a wake's or the gateway's id. */
 const MARK =
   /\n\n<buzz-turn id="([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})"\/>$/;

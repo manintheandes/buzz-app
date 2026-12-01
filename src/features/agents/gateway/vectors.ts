@@ -144,7 +144,7 @@ export const COMPOSE_VECTORS: readonly Readonly<{
     },
   },
   {
-    name: "unreserved x-gw headers are not Buzz's to remove",
+    name: "unreserved x-gw headers are not flkboard's to remove",
     assembled: {
       "x-gw-request-id": "keep",
       "x-gw-launcher": "keep",

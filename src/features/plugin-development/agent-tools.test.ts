@@ -366,7 +366,7 @@ it("runs parallel reloads one after another", async () => {
   expect(plugin().enabled).toBe(true);
 });
 
-it("names a plugin built into Buzz as not changeable", async () => {
+it("names a plugin built into flkboard as not changeable", async () => {
   const { manager } = fakeManager({}, { builtIn: "buzz.emoji" });
   const call = tools(manager);
   await expect(call("plugin_reload", { id: "buzz.emoji" })).rejects.toThrow(

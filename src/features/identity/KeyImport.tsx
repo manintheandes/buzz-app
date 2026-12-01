@@ -125,7 +125,7 @@ export function KeyImport({
                 Enter your private key
               </h1>
               <p className="text-body text-subtle">
-                Paste your private key to sign in to Buzz. You can also select
+                Paste your private key to sign in to flkboard. You can also select
                 or drop a text file with your key.
               </p>
               {automaticBackup && (

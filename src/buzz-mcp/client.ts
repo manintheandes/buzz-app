@@ -109,7 +109,7 @@ export interface BuzzClient {
   /** Waits while the agent's community reloads in place; a call built from a
    * client builder is built again after it. */
   settle?(): Promise<void>;
-  /** The runtime reviews each tool call itself before Buzz dispatches it. */
+  /** The runtime reviews each tool call itself before flkboard dispatches it. */
   readonly nativeToolGate?: true;
   readonly pubkey: string;
   /** The agent's membership key in this client's community: its pubkey in
@@ -222,7 +222,7 @@ export interface BuzzClient {
   readonly attention?: AgentAttention;
   /** The owner's thread tabs, where the host shows them. */
   tabs?: ThreadTabs;
-  /** Buzz settings on this device, in an agent's own run. Each call checks
+  /** flkboard settings on this device, in an agent's own run. Each call checks
    * the turn first, as the other tools do. */
   settings?: Readonly<{
     list(): readonly SettingState[];

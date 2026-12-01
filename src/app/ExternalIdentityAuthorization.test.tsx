@@ -142,7 +142,7 @@ it("refuses an ownership proof from a different signed-in owner", async () => {
   );
   await approve(user);
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Your Buzz identity changed",
+    "Your flkboard identity changed",
   );
   expect(screen.queryByLabelText("Ownership proof")).not.toBeInTheDocument();
 });

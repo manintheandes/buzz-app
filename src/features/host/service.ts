@@ -103,7 +103,7 @@ export type ProcessProtection = Readonly<{
   readOnlyPaths: readonly string[];
   hiddenPaths: readonly string[];
 }>;
-/** The variable a Buzz credential is handed over in. */
+/** The variable a flkboard credential is handed over in. */
 export const CREDENTIAL_ENV = "BUZZ_CREDENTIAL_PROVIDER";
 export type HostProcessOptions = Readonly<{
   /** Follow the arguments the manifest declares. */
@@ -116,7 +116,7 @@ export type HostProcessOptions = Readonly<{
   mcp?: Pick<HostMcpServer, "url" | "headers">;
   /** Native macOS containment for a protected worker and its descendants. */
   protection?: ProcessProtection;
-  /** Hand it a Buzz credential (`BUZZ_CREDENTIAL_PROVIDER`) that acts for no
+  /** Hand it a flkboard credential (`BUZZ_CREDENTIAL_PROVIDER`) that acts for no
    * one until `actAs` names one of the plugin's agents. Not on Windows. */
   agentCredential?: boolean;
   /** Set by agent protection: the agent a protected engine is launched for.
@@ -630,7 +630,7 @@ export class HostService extends Service implements Host {
     } = request;
     const owner = this.ctx.pluginOwner;
     if (!owner || !isTauri())
-      throw new Error("External authorization requires Buzz desktop");
+      throw new Error("External authorization requires flkboard desktop");
     await invoke<void>("plugin_host_mcp_authorize", {
       id: owner.id,
       revision: owner.revision,
@@ -645,7 +645,7 @@ export class HostService extends Service implements Host {
   ): Promise<McpPairing | null> {
     const owner = this.ctx.pluginOwner;
     if (!owner || !isTauri())
-      throw new Error("External approval requires Buzz desktop");
+      throw new Error("External approval requires flkboard desktop");
     return invoke<McpPairing | null>("plugin_host_mcp_pairing", {
       id: owner.id,
       revision: owner.revision,

@@ -34,7 +34,7 @@ it("keys the added tools whatever order plugins started in", () => {
   ).not.toBe(key);
 });
 
-it("titles every Buzz tool, and lists the title with it", async () => {
+it("titles every flkboard tool, and lists the title with it", async () => {
   // Every tool set a session has: the Buzz, attention, Solo worker, plugin,
   // settings and Bestie tools.
   for (const each of BUZZ_SESSION.tools) {
@@ -82,7 +82,7 @@ it("neither lists nor mentions the retired owner-read tools", () => {
   expect(hint).not.toMatch(/owner's (own )?access|with your access/);
 });
 
-it("loads the Buzz tools up front, and attention and plugins' tools on search", () => {
+it("loads the flkboard tools up front, and attention and plugins' tools on search", () => {
   const tools = sessionTools([tool("notes_add")]);
   const load = (name: string) => tools.find((each) => each.name === name)?.load;
   expect(TOOLS.every((each) => load(each.name) === "always")).toBe(true);

@@ -294,7 +294,7 @@ function EditorBase({
           {recoveryProblem && <>. {recoveryProblem}</>}
           {openVersionHistory && (
             <>
-              {". Use a Buzz version that supports them, or open "}
+              {". Use a flkboard version that supports them, or open "}
               <Button
                 variant="link"
                 size="text"

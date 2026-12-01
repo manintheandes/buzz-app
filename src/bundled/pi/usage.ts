@@ -14,7 +14,7 @@ import type { Pi } from "./pi";
 import type { PiEntry } from "./transcript";
 
 type Json = Record<string, unknown>;
-/** A Buzz conversation's Pi conversation, as `places` lists it. */
+/** A flkboard conversation's Pi conversation, as `places` lists it. */
 type Place = Readonly<{
   conversation: number;
   /** Absent for a standalone turn's conversation. */

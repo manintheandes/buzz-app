@@ -348,11 +348,11 @@ it("starts sharing the selected model through the existing community lease", asy
   expect(shareSwitch).toHaveAttribute("aria-checked", "false");
   expect(
     screen.getByText(
-      "Members of Example community can run prompts on this machine. Sharing resumes when Buzz reconnects after relaunch.",
+      "Members of Example community can run prompts on this machine. Sharing resumes when flkboard reconnects after relaunch.",
     ),
   ).toBeVisible();
   expect(shareSwitch).toHaveAccessibleDescription(
-    "Members of Example community can run prompts on this machine. Sharing resumes when Buzz reconnects after relaunch.",
+    "Members of Example community can run prompts on this machine. Sharing resumes when flkboard reconnects after relaunch.",
   );
   expect(
     screen.getByRole("heading", { name: "Shared compute" }),
@@ -715,7 +715,7 @@ it("shows the failure and native cause in Auto mode without presenting it as an 
   render(<Component />);
   await screen.findByText(/Native model startup failed: fixture cause/);
   expect(screen.getByText(/Mesh needs recovery\./)).toHaveTextContent(
-    "Restart Buzz before starting Mesh again",
+    "Restart flkboard before starting Mesh again",
   );
   expect(screen.queryByText(/Saved model:/)).not.toBeInTheDocument();
 });
@@ -959,7 +959,7 @@ it("unsafe failed runtime with no lease: Off disarms consent without selection o
   native.invoke.mockImplementation((command, args) => {
     // Native select must confirm shutdown first; a sticky failure always rejects.
     if (command === "mesh_compute_select")
-      return Promise.reject("Mesh shutdown timed out; restart Buzz");
+      return Promise.reject("Mesh shutdown timed out; restart flkboard");
     if (command === "mesh_compute_disarm") {
       expect(args).toEqual({
         community: "https://fixture.example",
@@ -1062,7 +1062,7 @@ for (const retire of ["identity", "dispose"] as const) {
     const retired = shareActionSettled();
     try {
       await act(async () => {
-        rejectRetry("Mesh shutdown timed out; restart Buzz");
+        rejectRetry("Mesh shutdown timed out; restart flkboard");
         // Wait for the retired Off action itself to finish, not a timer tick.
         await retired;
       });

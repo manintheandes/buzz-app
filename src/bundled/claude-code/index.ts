@@ -214,7 +214,7 @@ export const apply: PluginModule["apply"] = (ctx) => {
   const settingsLink = `buzz://settings?${new URLSearchParams(destination)}`;
   const openSetup = () =>
     void ctx.navigation.open({ version: 1, kind: "settings", ...destination });
-  // Failed turns' reports link to the same place, then quote Claude. Buzz's
+  // Failed turns' reports link to the same place, then quote Claude. flkboard's
   // own refusal to start Claude isn't Claude's words, and the link says it.
   runtime.explain = (error) => {
     const explained = setup.auth.explainTurn(error, settingsLink);

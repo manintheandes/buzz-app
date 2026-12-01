@@ -18,7 +18,7 @@ function textOf(markup: string) {
   return container.textContent;
 }
 
-it("claims recognised services and Buzz entities by default and unknown websites as a catch-all", () => {
+it("claims recognised services and flkboard entities by default and unknown websites as a catch-all", () => {
   let renderer: LinkRenderer | undefined;
   apply({
     conversation: { registerLink: (value: LinkRenderer) => (renderer = value) },
@@ -32,7 +32,7 @@ it("claims recognised services and Buzz entities by default and unknown websites
   expect(order("https://example.com/")).toBe(100);
 });
 
-it("identifies exact GitHub hosts, ordinary websites, and Buzz entity links", () => {
+it("identifies exact GitHub hosts, ordinary websites, and flkboard entity links", () => {
   expect(linkKind("https://github.com/block/buzz")).toBe("github");
   expect(linkKind("https://github.com.example.com/block/buzz")).toBe("web");
   expect(linkKind("https://example.com/github.com")).toBe("web");
@@ -60,7 +60,7 @@ it.each([
     "layout-grid",
   ],
 ])(
-  "renders semantic Buzz labels and icons for %s",
+  "renders semantic flkboard labels and icons for %s",
   (href, kind, label, icon) => {
     const html = renderToStaticMarkup(<InlineLink href={href} />);
     expect(html).toContain(`data-link-kind="${kind}"`);

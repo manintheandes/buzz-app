@@ -25,11 +25,11 @@ export const UPDATE_KINDS = [5, 9005, 40003];
 export const accepted = (event: Pick<ReadEvent, "delivery">) =>
   !event.delivery || event.delivery === "accepted" || event.delivery === "seen";
 
-/** The thread a message belongs to, by Buzz's rule; a lone root makes it top-level. */
+/** The thread a message belongs to, by flkboard's rule; a lone root makes it top-level. */
 export const threadRoot = (event: Parameters<typeof threadReference>[0]) =>
   threadReference(event)?.rootId;
 
-/** Buzz's sub-second send order: `ms` is a 0–999 offset within the signed second. */
+/** flkboard's sub-second send order: `ms` is a 0–999 offset within the signed second. */
 export function eventMs(event: Pick<ReadEvent, "created_at" | "tags">) {
   const value = event.tags.find(([name]) => name === "ms")?.[1];
   const offset = value && /^(0|[1-9]\d{0,2})$/.test(value) ? Number(value) : 0;

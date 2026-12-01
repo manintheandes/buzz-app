@@ -54,7 +54,7 @@ export type PiHookCall = Readonly<{
   event: "beforeTool" | "afterTool";
   input: unknown;
 }>;
-/** The host asks for a gateway mode run's binding and Buzz context before it
+/** The host asks for a gateway mode run's binding and flkboard context before it
  * submits the run, and whether the run's binding is still admitted before
  * each of its model requests. */
 export type PiGatewayCall = Readonly<
@@ -459,7 +459,7 @@ export class Pi {
           try {
             handle(JSON.parse(line));
           } catch (error) {
-            console.warn("Pi sent a message Buzz could not read", error);
+            console.warn("Pi sent a message flkboard could not read", error);
           }
         }
       },

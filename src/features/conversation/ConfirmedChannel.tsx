@@ -132,8 +132,8 @@ function Unavailable({
       return "This conversation is no longer available.";
     if (session.channels.cachedOnly)
       return channel
-        ? "This conversation will appear once Buzz reconnects."
-        : "This conversation may appear once Buzz reconnects.";
+        ? "This conversation will appear once flkboard reconnects."
+        : "This conversation may appear once flkboard reconnects.";
     if (list.status === "unavailable") return DID_NOT_LOAD;
     if (!channel && list.rosterAsOf !== undefined)
       return "This conversation is no longer available.";

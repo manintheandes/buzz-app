@@ -55,7 +55,7 @@ const REMOVAL_STATES = [
 /** The prompt composer escapes these in every value it writes. */
 const decodeEntities = (text: string) =>
   text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-/** A prompt's Buzz event, as the server read it from the prompt it composed. */
+/** A prompt's flkboard event, as the server read it from the prompt it composed. */
 type PromptEvent = Readonly<{ pubkey?: string; label?: string }>;
 const PUBKEY = /^[0-9a-f]{64}$/;
 /** For a server that does not read senders, only the keys of the prompt's

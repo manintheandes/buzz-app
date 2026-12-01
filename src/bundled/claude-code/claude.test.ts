@@ -88,7 +88,7 @@ it("resumes a session on the system prompt it is launched with, not the one it s
   expect(args[args.indexOf("--system-prompt-snapshot") + 1]).toBe("off");
 });
 
-it("lets its Buzz credential act as its agent before it initializes", async () => {
+it("lets its flkboard credential act as its agent before it initializes", async () => {
   const { spawn, processes } = fakeSpawn();
   const agent = { pubkey: "ab".repeat(32), relay: "wss://relay.example" };
   await ClaudeProcess.start(spawn, { ...launch, agent });
@@ -897,12 +897,12 @@ it("allows tool use and acknowledges hooks it is asked about", async () => {
     {
       subtype: "error",
       request_id: "r3",
-      error: "Buzz does not handle mcp_message",
+      error: "flkboard does not handle mcp_message",
     },
   ]);
 });
 
-it("cancels a Buzz tool still running when its turn settles, failed or not, and serves the next turn's", async () => {
+it("cancels a flkboard tool still running when its turn settles, failed or not, and serves the next turn's", async () => {
   const { spawn, processes } = fakeSpawn();
   const signals: AbortSignal[] = [];
   let called = () => {};
@@ -961,7 +961,7 @@ it("cancels a Buzz tool still running when its turn settles, failed or not, and 
   expect(signals[1]?.aborted).toBe(true);
 });
 
-it("gives each Buzz tool call its session's context size, from its last model call", async () => {
+it("gives each flkboard tool call its session's context size, from its last model call", async () => {
   const { spawn, processes } = fakeSpawn();
   const sizes: unknown[] = [];
   const tools = vi.fn(
@@ -1035,7 +1035,7 @@ it.each([
       fake.emit({ type: "result", subtype: "success", is_error: false }),
   ],
 ])(
-  "cancels a Buzz tool called in a turn of its own when that turn ends, on a claude that %s",
+  "cancels a flkboard tool called in a turn of its own when that turn ends, on a claude that %s",
   async (_, start, end) => {
     const { spawn, processes } = fakeSpawn();
     const signals: AbortSignal[] = [];
@@ -1082,7 +1082,7 @@ it.each([
   },
 );
 
-it("cancels a Buzz tool that is still running when its process stops", async () => {
+it("cancels a flkboard tool that is still running when its process stops", async () => {
   const { spawn, processes } = fakeSpawn();
   const signals: AbortSignal[] = [];
   const tools = vi.fn(
@@ -1109,7 +1109,7 @@ it("cancels a Buzz tool that is still running when its process stops", async () 
   expect(signals[0]?.aborted).toBe(true);
 });
 
-it("serves the Buzz tools over the pipe and ends a turn on a final send or subthread reply", async () => {
+it("serves the flkboard tools over the pipe and ends a turn on a final send or subthread reply", async () => {
   const { spawn, processes } = fakeSpawn();
   const tools = vi.fn(async (_conversation: unknown, message: unknown) => ({
     jsonrpc: "2.0",
@@ -1266,7 +1266,7 @@ describe("stepLabel", () => {
     );
     expect(buzz).toEqual({ tool: "search", origin: "buzz" });
     expect(buzz && stepText(buzz)).toBe("Search messages");
-    // Another server's tool of the same name is not Buzz's.
+    // Another server's tool of the same name is not flkboard's.
     const docs = stepLabel(
       msg([
         {

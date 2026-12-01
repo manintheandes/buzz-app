@@ -56,7 +56,7 @@ export interface ReadStateHost {
   ): Promise<readonly DecodedReadState[]>;
   sign?(intent: ReadStateSigning, signal: AbortSignal): Promise<RelayEvent>;
   publish?(event: RelayEvent, signal: AbortSignal): Promise<void>;
-  /** Buzz Thread Follow Choices: a separate, exact own-slot shape. A verified
+  /** flkboard Thread Follow Choices: a separate, exact own-slot shape. A verified
    * own event the host cannot read decodes to `payload: null`. */
   decodeFollows?(
     events: readonly RelayEvent[],

@@ -280,12 +280,12 @@ export class ClaudeProcess {
   private inherited: () => Promise<boolean | undefined> = async () => undefined;
   /** The provider `initialize` reported, such as "firstParty". */
   private provider: Promise<string | undefined> = Promise.resolve(undefined);
-  /** The custom headers Buzz last applied; undefined while none of its
+  /** The custom headers flkboard last applied; undefined while none of its
    * are in effect, null when a change may or may not have taken. */
   private attributed: string | null | undefined;
-  /** Buzz has written its headers to this process at least once. */
+  /** flkboard has written its headers to this process at least once. */
   private wrote = false;
-  /** Its flag env held something before Buzz's first write. */
+  /** Its flag env held something before flkboard's first write. */
   private foreign = false;
   readonly exited: Promise<number | null>;
 
@@ -678,7 +678,7 @@ export class ClaudeProcess {
 
   /** Sets the custom headers the turns sent after it carry: `attribution`'s
    * over the person's current own when Claude's current endpoint is the
-   * gateway's, else removes Buzz's. A steer into a running turn keeps the turn's. Resolves with
+   * gateway's, else removes flkboard's. A steer into a running turn keeps the turn's. Resolves with
    * why the turn isn't attributed, as a notice; never throws, so a failure
    * never stops the turn. */
   async attribute(
@@ -709,7 +709,7 @@ export class ClaudeProcess {
       attribution && !reason
         ? customHeaders(attribution.profile, read.headers, attribution.headers)
         : undefined;
-    // Settings can't show what Claude still sends, so Buzz's own record
+    // Settings can't show what Claude still sends, so flkboard's own record
     // decides; unknown (null) is always written again.
     if (headers === this.attributed) return reason;
     if (headers !== undefined) {
@@ -1406,7 +1406,7 @@ export class ClaudeProcess {
       response = {
         subtype: "error",
         request_id: id,
-        error: `Buzz does not handle ${String(request.subtype)}`,
+        error: `flkboard does not handle ${String(request.subtype)}`,
       };
     return this.write({ type: "control_response", response }).catch(
       () => undefined,

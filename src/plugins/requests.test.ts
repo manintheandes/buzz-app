@@ -489,7 +489,7 @@ describe("update, enable and remove requests", () => {
     ],
     [
       { action: "update", id: "buzz.channels" },
-      "Bundled plugins update with Buzz",
+      "Bundled plugins update with flkboard",
     ],
     [
       { action: "update", id: "example.missing" },
@@ -583,10 +583,10 @@ describe("owner-held boundaries", () => {
   it.each([
     "https://relay.example.com/git/" + "f".repeat(64) + "/plugins",
     "https://relay.example.com/git/" + "F".repeat(64) + "/plugins.git",
-  ])("never read a Buzz-hosted repository as the owner: %s", async (url) => {
+  ])("never read a flkboard-hosted repository as the owner: %s", async (url) => {
     const { agent, checkGit } = harness();
     const message =
-      "Ask your owner to add plugins from Buzz-hosted repositories";
+      "Ask your owner to add plugins from flkboard-hosted repositories";
     await expect(agent.discover(url)).rejects.toThrow(message);
     await expect(
       agent.request({ action: "install", repository: url, reason }),

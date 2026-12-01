@@ -12,7 +12,7 @@ vi.mock("@tauri-apps/api/core", () => ({ invoke: vi.fn() }));
 const url = "https://relay.example.com:8443";
 const self = "76aa9daa7edc9c2e1dc6a2a90dbce10c1bd52f060fa6506ba7bad4f50240fc01";
 const buzz = {
-  name: "Buzz Relay",
+  name: "flkboard Relay",
   software: "https://github.com/block/buzz",
   version: "1.4.2",
   icon: "https://cdn.example.com/icon.png",
@@ -56,7 +56,7 @@ it("reports only what the relay publishes, with the icon sanitized, from two una
   ).resolves.toEqual({
     url,
     host: "relay.example.com:8443",
-    name: "Buzz Relay",
+    name: "flkboard Relay",
     icon: "https://cdn.example.com/icon.png",
     self,
     policy: {
@@ -114,7 +114,7 @@ it.each([
     "not-buzz",
   ],
   [
-    "a Buzz relay with no community bound to this host",
+    "a flkboard relay with no community bound to this host",
     {
       "/": new Response("relay: no community is configured for this host", {
         status: 404,
@@ -137,7 +137,7 @@ it("finds a released relay that does not advertise host-bound fields", async () 
   await expect(
     find({
       "/": Response.json({
-        name: "Buzz Relay",
+        name: "flkboard Relay",
         software: "https://github.com/block/buzz",
         version: "0.2.1",
         self,
@@ -162,7 +162,7 @@ it.each([
   ],
   ["a JSON array", Response.json([]), "unreachable"],
 ])(
-  "treats a join policy answered by %s as %j once NIP-11 is a Buzz relay",
+  "treats a join policy answered by %s as %j once NIP-11 is a flkboard relay",
   async (_label, answer, expected) => {
     const result = await failure({
       "/": Response.json(buzz),

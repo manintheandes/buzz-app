@@ -38,7 +38,7 @@ export type Project = {
   subagents: ReadonlyMap<string, readonly string[]>;
   /** Where each session file's first prompt says it was started. */
   starts: Map<string, Start>;
-  /** Session files searched that Buzz did not start, searched again once
+  /** Session files searched that flkboard did not start, searched again once
    * changed. */
   unstarted: Set<string>;
   /** Why the latest listing could not search some session files, which are

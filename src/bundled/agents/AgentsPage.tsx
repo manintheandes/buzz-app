@@ -243,7 +243,7 @@ export function AgentsPage({
   const newAgentButton = useRef<HTMLButtonElement>(null);
   const newAgentLabel = useRef<HTMLSpanElement>(null);
   const [importing, setImporting] = useState(false);
-  // What old Buzz has to import, read again as the community's agents and
+  // What old flkboard has to import, read again as the community's agents and
   // teams change and as a menu opens. Import's entry points hide only once it
   // is known there is nothing, and an owner with no agents yet is offered it
   // first.
@@ -580,8 +580,8 @@ export function AgentsPage({
             joinable.length
               ? "You have agents in your other communities."
               : agentImports.length
-                ? "You have agents in Buzz (Legacy)."
-                : "Check other communities and Buzz (Legacy) for agents."
+                ? "You have agents in flkboard (Legacy)."
+                : "Check other communities and flkboard (Legacy) for agents."
           }
           label={
             agentImports.length
@@ -1769,7 +1769,7 @@ function PeekIdentity({
 
 const host = (relay: string) => relay.replace(/^wss:\/\//, "");
 const sentence = (text: string) => text.replace(/\.?$/, ".");
-const LEGACY = "Buzz (Legacy)";
+const LEGACY = "flkboard (Legacy)";
 
 /** The owner's teams with members `joinable` can add here: adding them gives
  * the team, which every community shares, its members here too. */
@@ -1852,7 +1852,7 @@ function ImportAgents({
   const [found, setFound] = useState<FoundAgents>();
   const [confirming, setConfirming] = useState<SharedImport>();
   const importTrigger = useRef<HTMLButtonElement | null>(null);
-  // The type each old Buzz agent or team comes in as, by pubkey or team id;
+  // The type each old flkboard agent or team comes in as, by pubkey or team id;
   // unchosen, the first.
   const [chosenTypes, setChosenTypes] = useState<ReadonlyMap<string, string>>(
     new Map(),
@@ -2087,7 +2087,7 @@ function ImportAgents({
       ))}
       {old.length > 0 && (
         <p className="m-0 text-body-sm text-secondary">
-          <strong>Buzz (Legacy):</strong> Stop the old runtime before importing,
+          <strong>flkboard (Legacy):</strong> Stop the old runtime before importing,
           or both may answer. Imports keep each agent’s key, name and picture.
           Instructions and workspace come over only if the chosen type supports
           them; choose provider, model and other settings afterward. An archived

@@ -996,7 +996,7 @@ it("explains a failed first fetch, retries once on open and on request, then sho
     screen.getByRole("heading", { name: "Recommended plugins unavailable" }),
   ).toBeInTheDocument();
   expect(screen.getByRole("status")).toHaveTextContent(
-    "Buzz couldn’t load the recommended plugin list from https://plugins.example/p.json. HTTP 503 Service Unavailable",
+    "flkboard couldn’t load the recommended plugin list from https://plugins.example/p.json. HTTP 503 Service Unavailable",
   );
   await waitFor(() => expect(manager.refreshManaged).toHaveBeenCalledTimes(1));
 

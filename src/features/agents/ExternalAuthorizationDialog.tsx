@@ -159,7 +159,7 @@ function ConsentDialog({
           {children}
           {!state.available && (
             <p role="alert" className="m-0 text-body-sm text-danger">
-              Enable Agents in Buzz desktop to authorize external apps.
+              Enable Agents in flkboard desktop to authorize external apps.
             </p>
           )}
         </div>
@@ -237,7 +237,7 @@ function ReadyConsent({
               disabled: !available.has(agent.key),
               description: available.has(agent.key)
                 ? undefined
-                : "Unavailable in this copy of Buzz.",
+                : "Unavailable in this copy of flkboard.",
             })),
           },
         ]}
@@ -245,7 +245,7 @@ function ReadyConsent({
       />
       {usable.length < eligible.length && (
         <p className="m-0 text-body-sm text-secondary">
-          Enable its runtime plugin, or use the Buzz copy that runs this agent.
+          Enable its runtime plugin, or use the flkboard copy that runs this agent.
           You can deny this request and start setup there.
         </p>
       )}

@@ -53,7 +53,7 @@ export type FakeClaude = {
   interruptError?: string;
   /** When false, a kill is only a request; the test calls `exit()`. */
   exitOnKill: boolean;
-  /** The agents its Buzz credential was asked to act as, in order. */
+  /** The agents its flkboard credential was asked to act as, in order. */
   actedAs: Readonly<{ pubkey: string; relay: string }>[];
   emit(message: Record<string, unknown>): void;
   finish(result?: Readonly<{ error?: string }>): void;
@@ -80,7 +80,7 @@ export const MODELS = [
 const resolved = (model: string) =>
   MODELS.find((item) => item.value === model)?.resolvedModel ?? model;
 
-/** The processes that run Claude: Buzz's copy, and the pinned protected
+/** The processes that run Claude: flkboard's copy, and the pinned protected
  * release on the Mac `platform` reports. */
 export const CLAUDES: ReadonlySet<string> = new Set([
   "claude",
@@ -127,7 +127,7 @@ export function fakeSpawn(
         exited: Promise.resolve(fails ? 1 : 0),
       };
     }
-    // No setup of the person's own: Claude runs with Buzz's key.
+    // No setup of the person's own: Claude runs with flkboard's key.
     if (CLAUDES.has(id) && options.args?.[0] === "auth")
       return signedOut(options);
     let resolveExit!: (code: number | null) => void;

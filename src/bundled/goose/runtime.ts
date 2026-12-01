@@ -209,7 +209,7 @@ export function sessionTitle(
   root?: string,
 ) {
   const suffix = root ? ` · ${root.slice(0, 8)}` : "";
-  const title = `${agent?.trim() || "Buzz agent"} · ${place}`
+  const title = `${agent?.trim() || "flkboard agent"} · ${place}`
     .replace(/\s+/g, " ")
     .slice(0, TITLE_LIMIT - suffix.length)
     .trim();
@@ -227,7 +227,7 @@ type Entry = {
   /** Every replaced provider's worker, which its successor waits out. */
   stopping?: Promise<void>;
   sessions: AgentSessions;
-  /** The Buzz tools its sessions serve, forwarded ones' included. */
+  /** The flkboard tools its sessions serve, forwarded ones' included. */
   tools: ToolServer;
   /** Forwarded turns, each from before it starts until it has retired,
    * which retiring the agent ends and waits for; one whose retirement failed
@@ -246,7 +246,7 @@ type Entry = {
   /** Where each conversation's tools default to: its latest turn's thread. */
   contexts: Map<string, Context>;
   /** The folder each conversation's latest session started in, when a
-   * plugin gave it one: its file reads use it while Buzz reconnects. */
+   * plugin gave it one: its file reads use it while flkboard reconnects. */
   folders: Map<string, string>;
   /** The section choices each conversation's session prompt was last built
    * with: a message that steers its turn reads its Canvas with these. */
@@ -501,7 +501,7 @@ export class GooseRuntime {
           sessionId: held.sessionId,
           mode: "append",
           key: "buzz-voice",
-          text: `Voice work acts for owner ${agent.owner}. Buzz tools default to room ${channelId} at top level. Answer delegated spoken requests in a few plain spoken sentences as your final answer; the voice model speaks it. Do not use send merely to repeat that spoken answer.`,
+          text: `Voice work acts for owner ${agent.owner}. flkboard tools default to room ${channelId} at top level. Answer delegated spoken requests in a few plain spoken sentences as your final answer; the voice model speaks it. Do not use send merely to repeat that spoken answer.`,
         },
       );
       await seatBound(
@@ -593,7 +593,7 @@ export class GooseRuntime {
   private folder(agent: AgentKey, key: string | undefined) {
     if (!key) return undefined;
     const scope = this.relay(agent)?.snapshot().scope;
-    if (!scope) throw new Error("Buzz is not connected");
+    if (!scope) throw new Error("flkboard is not connected");
     return conversationFolder(this.agentStore, scope, agent, key);
   }
   /** `folder`, for a launching session, which records that a conversation
@@ -601,7 +601,7 @@ export class GooseRuntime {
   private startFolder(agent: AgentKey, key: string | undefined) {
     if (!key || key === COMMUNITY_SESSION) return undefined;
     const scope = this.relay(agent)?.snapshot().scope;
-    if (!scope) throw new Error("Buzz is not connected");
+    if (!scope) throw new Error("flkboard is not connected");
     return startingFolder(this.agentStore, scope, agent, key);
   }
 
@@ -2170,7 +2170,7 @@ export class GooseRuntime {
   private memories(agent: AgentKey, slug?: string) {
     const pubkey = pubkeyOf(agent);
     const reads = this.reads(agent);
-    if (!reads) return Promise.reject(new Error("Buzz is not connected"));
+    if (!reads) return Promise.reject(new Error("flkboard is not connected"));
     return this.memoryReads.read(
       reads,
       pubkey,

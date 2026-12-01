@@ -17,7 +17,7 @@ const url = "https://relay.example.com:8443";
 const host = "relay.example.com:8443";
 const self = "76aa9daa7edc9c2e1dc6a2a90dbce10c1bd52f060fa6506ba7bad4f50240fc01";
 const buzz = {
-  name: "Buzz Relay",
+  name: "flkboard Relay",
   software: "https://github.com/block/buzz",
   version: "1.4.2",
   icon: "https://cdn.example.com/icon.png",
@@ -125,7 +125,7 @@ it("shows the host while finding, then only published facts, gating Join on ever
     {
       url,
       host,
-      name: "Buzz Relay",
+      name: "flkboard Relay",
       icon: "https://cdn.example.com/icon.png",
       self,
       policy,
@@ -180,7 +180,7 @@ it("with onFound a found community is handed over while the lookup page stays", 
     expect(onFound).toHaveBeenCalledWith({
       url,
       host,
-      name: "Buzz Relay",
+      name: "flkboard Relay",
       icon: "https://cdn.example.com/icon.png",
       self,
       policy,
@@ -479,10 +479,10 @@ it.each([
   [
     "an HTML page",
     new Response("<html></html>"),
-    "This address isn’t a Buzz community.",
+    "This address isn’t a flkboard community.",
   ],
   [
-    "a Buzz relay with no community here",
+    "a flkboard relay with no community here",
     new Response("relay: no community is configured for this host", {
       status: 404,
     }),

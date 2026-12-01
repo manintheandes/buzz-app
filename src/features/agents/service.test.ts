@@ -680,7 +680,7 @@ it("binds a dedicated native agent and preserves its target when a provider chan
   native.claim.mockResolvedValueOnce(false);
   await expect(
     adapter.agents.bindExecution(agent.key, binding),
-  ).rejects.toThrow("Another copy of Buzz is running this agent");
+  ).rejects.toThrow("Another copy of flkboard is running this agent");
   expect(service.executionBinding(agent.key)).toBeUndefined();
   let finishRetirement = () => {};
   const retiring = new Promise<void>((resolve) => {
@@ -1063,7 +1063,7 @@ it("recreates a deleted imported team when it is imported again", async () => {
   ]);
 });
 
-it("saves the team as old Buzz has it at import, not as the list showed it", async () => {
+it("saves the team as old flkboard has it at import, not as the list showed it", async () => {
   const { service, native } = await setup();
   listsTeam(
     native,
@@ -1107,7 +1107,7 @@ it("imports members one at a time, in order, then saves the team once", async ()
   ]);
 });
 
-it("names a member old Buzz no longer lists, and never imports it", async () => {
+it("names a member old flkboard no longer lists, and never imports it", async () => {
   const { service, native } = await setup();
   listsTeam(native, nightShift([alder, birch]));
   const found = await native.portable();
@@ -1117,7 +1117,7 @@ it("names a member old Buzz no longer lists, and never imports it", async () => 
   });
   const result = await importTeam(service);
   expect(result.failed).toEqual([
-    { name: "Birch", error: "No longer available in old Buzz" },
+    { name: "Birch", error: "No longer available in old flkboard" },
   ]);
   expect(portedKeys(native)).toEqual([alder]);
   expect(result.team).toEqual(savedShift([alder]));
@@ -1194,7 +1194,7 @@ it("keeps an agent of the import's owner on the team when another owner signs in
   expect(result.foreign).toEqual([]);
 });
 
-it("imports nothing when the community changes while old Buzz is read", async () => {
+it("imports nothing when the community changes while old flkboard is read", async () => {
   const { service, native, second, select } = await setup();
   listsTeam(native, nightShift([alder]));
   const listed = native.portable.getMockImplementation() as NonNullable<
@@ -5063,7 +5063,7 @@ describe("an agent on Automatic and the recommended harness", () => {
     expect(f.native.setType).not.toHaveBeenCalled();
   });
 
-  it("leaves it to the copy of Buzz that runs it", async () => {
+  it("leaves it to the copy of flkboard that runs it", async () => {
     const f = await harnesses();
     f.native.claim.mockResolvedValue(false);
     await f.service.create({
@@ -8326,7 +8326,7 @@ it("changes an agent's type between turns, carrying what the new type adopts", a
   native.setType.mockClear();
   native.claim.mockResolvedValueOnce(false);
   await expect(service.retype(bot, "other/relay")).rejects.toThrow(
-    "Another copy of Buzz is running this agent",
+    "Another copy of flkboard is running this agent",
   );
   expect(native.setType).not.toHaveBeenCalled();
   native.claim.mockRejectedValueOnce(new Error("claim unavailable"));
@@ -8670,7 +8670,7 @@ it("reports a Bestie account cleanup failure after the agent is deleted", async 
     new Error("account offline"),
   );
   await expect(service.remove(bot)).rejects.toThrow(
-    "Echo was deleted, but Buzz couldn't clear it as your Bestie",
+    "Echo was deleted, but flkboard couldn't clear it as your Bestie",
   );
   expect(service.find(bot)).toBeUndefined();
   expect(forgetDefaultAgent).toHaveBeenCalledWith(bot);
@@ -10912,7 +10912,7 @@ it("a copy of the app that does not hold the agent sends nothing to the classifi
   expect(run).not.toHaveBeenCalled();
 });
 
-it("gives the classifier Buzz's thread parent: the marked reply, in any case; a lone root is no reply", async () => {
+it("gives the classifier flkboard's thread parent: the marked reply, in any case; a lone root is no reply", async () => {
   const jev = fakeJev();
   const { native, emit } = await classifiedAgent(jev);
   const parent = "A".repeat(64);
@@ -16023,7 +16023,7 @@ it("deletes a hosted agent from its provider, then from its community", async ()
   // An archive not confirmed stops it before its provider removes anything.
   archives.request.mockRejectedValueOnce(new Error("refused"));
   await expect(service.remove(hostedKey)).rejects.toThrow(
-    "Sky wasn't deleted: Buzz couldn't archive it in this community. Delete it again.",
+    "Sky wasn't deleted: flkboard couldn't archive it in this community. Delete it again.",
   );
   expect(remote.remove).not.toHaveBeenCalled();
   expect(service.find(hostedKey)?.place).toBe("hosted");
@@ -22900,7 +22900,7 @@ it.each([
   },
 );
 
-it("registers Buzz-owned command sources with saved provider keys", async () => {
+it("registers flkboard-owned command sources with saved provider keys", async () => {
   const { service, plugin } = await setup();
   const core = plugin.extend({
     pluginOwner: { id: "buzz.agents", revision: "bundled" },
@@ -23781,7 +23781,7 @@ describe("synced teams", () => {
     expect(f.saveTeam.mock.calls[1]?.[0]).not.toHaveProperty("base");
   });
 
-  it("imports an old Buzz team synced, reporting members it couldn't add", async () => {
+  it("imports an old flkboard team synced, reporting members it couldn't add", async () => {
     const f = await ready([
       here(alder),
       here(birch, "wss://other.example.test"),
@@ -24934,7 +24934,7 @@ it("gives a run this device's plugins as the agent, and refuses a request its re
   }
 });
 
-describe("Buzz settings", () => {
+describe("flkboard settings", () => {
   const root = "e".repeat(64);
   function catalog() {
     let value: SettingValue = "calm";
@@ -25365,7 +25365,7 @@ describe("gateway routing", () => {
 
 describe("agent gateway gate", () => {
   const GATEWAY_BLOCKED =
-    "Buzz couldn't reach the agent gateway. Check your network connection, then try again.";
+    "flkboard couldn't reach the agent gateway. Check your network connection, then try again.";
   const eligible: EligibleRoute = Object.freeze({
     kind: "eligible",
     revision: 3,
@@ -25445,7 +25445,7 @@ describe("agent gateway gate", () => {
     return { ...f, run, models };
   }
   const NOTICE =
-    "Ran without the agent gateway: Buzz couldn't reach the gateway.";
+    "Ran without the agent gateway: flkboard couldn't reach the gateway.";
 
   it("runs a blocked membership's harness with its own configuration and notes that on the turn", async () => {
     ready.mockResolvedValue(blockedRoute);
@@ -25527,7 +25527,7 @@ describe("agent gateway gate", () => {
     "The agent gateway didn't accept your sign-in or denied this agent. Sign in again, then retry.";
 
   const PENDING =
-    "Buzz is still checking this agent's gateway access. Try again in a moment.";
+    "flkboard is still checking this agent's gateway access. Try again in a moment.";
 
   /** `liveRoutes` with this launch's plugin selection pending until the
    * test settles it, the runner reading the selection from these routes. */
@@ -25665,7 +25665,7 @@ describe("agent gateway gate", () => {
   });
 
   const SELECTION_PENDING =
-    "Ran without gateway attribution: Buzz was still deciding which agents use the gateway.";
+    "Ran without gateway attribution: flkboard was still deciding which agents use the gateway.";
   /** Mentions the attribution-only agent again, as `id`. */
   const mentionAgain = (f: Awaited<ReturnType<typeof mentioned>>, id: string) =>
     f.emit({
@@ -25909,7 +25909,7 @@ describe("agent gateway gate", () => {
       expect(first?.gatewayFallback).toEqual({
         reason: "readiness_pending",
         notice:
-          "Ran without gateway attribution: Buzz was still checking this agent's gateway access.",
+          "Ran without gateway attribution: flkboard was still checking this agent's gateway access.",
       });
       answer(200, '{"harnesses":["relay"]}');
       await vi.waitFor(() =>
@@ -25949,7 +25949,7 @@ describe("agent gateway gate", () => {
     expect(f.run.mock.calls[0]?.[0]?.gatewayFallback).toEqual({
       reason: "network",
       notice:
-        "Ran without gateway attribution: Buzz couldn't reach the gateway.",
+        "Ran without gateway attribution: flkboard couldn't reach the gateway.",
     });
   });
 

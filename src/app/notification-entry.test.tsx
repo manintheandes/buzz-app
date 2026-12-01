@@ -124,7 +124,7 @@ function relayAnswer(args: unknown) {
   });
   if (request.community !== relay) return answer(404);
   if (request.path === "/")
-    return answer(200, { name: "Buzz Relay", self: relaySelf });
+    return answer(200, { name: "flkboard Relay", self: relaySelf });
   if (request.path === "/query") return answer(200, []);
   return answer(404);
 }

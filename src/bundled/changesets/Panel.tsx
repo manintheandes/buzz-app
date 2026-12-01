@@ -50,7 +50,7 @@ export function ChangesetPanel({
     [patch.value],
   );
   if (!link || !found)
-    return <p role="alert">This changeset was recorded in another Buzz.</p>;
+    return <p role="alert">This changeset was recorded in another flkboard.</p>;
   const pending = listed.error === undefined && !files;
   const step = (by: number) => files && setChosen(files[index + by]?.path);
   return (

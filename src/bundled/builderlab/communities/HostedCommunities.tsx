@@ -181,7 +181,7 @@ export function HostedCommunities({
         setDeletionNotice("");
       }
       if (!current.error?.setup_needed)
-        check(current, "Could not load the connected Buzz identity.");
+        check(current, "Could not load the connected flkboard identity.");
       if (!list.error?.setup_needed) check(list, "Could not load communities.");
       setIdentityLoadFailed(false);
       const nextIdentity = current.identity ?? null;
@@ -484,12 +484,12 @@ export function HostedCommunities({
   const ready = bound !== null && bound === local;
   const connected = Boolean(auth) && ready && !identityLoadFailed;
   const connectedMark = connected ? (
-    <Tooltip content="This Builderlab account is connected to this device’s Buzz identity.">
+    <Tooltip content="This Builderlab account is connected to this device’s flkboard identity.">
       <span
         // biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users need the connection description too.
         tabIndex={0}
         role="img"
-        aria-label="Buzz identity connected"
+        aria-label="flkboard identity connected"
         className="flex size-8 shrink-0 items-center justify-center rounded-full bg-affordance-success"
       >
         <CheckIcon size={16} aria-hidden="true" color="var(--icon-success)" />
@@ -519,7 +519,7 @@ export function HostedCommunities({
   const bind = async () => {
     const reply = check(
       await api.call("bind"),
-      "Could not connect the Buzz identity.",
+      "Could not connect the flkboard identity.",
     );
     setIdentity(reply.identity ?? null);
     await settle();
@@ -609,8 +609,8 @@ export function HostedCommunities({
           identityLoadFailed ? null : (
             <div className="space-y-3">
               <InlineHeader
-                title="Link this account to your Buzz identity"
-                subtitle="This Builderlab account isn’t linked to a Buzz identity yet. Connect this device’s key to create and own communities under it — Buzz signs a one-time challenge locally. Connecting shares the signed proof and your public identity."
+                title="Link this account to your flkboard identity"
+                subtitle="This Builderlab account isn’t linked to a flkboard identity yet. Connect this device’s key to create and own communities under it — flkboard signs a one-time challenge locally. Connecting shares the signed proof and your public identity."
               />
               <Button
                 variant="primary"
@@ -618,18 +618,18 @@ export function HostedCommunities({
                 disabled={busy}
                 onClick={() => void run("bind", bind)}
               >
-                Connect Buzz identity
+                Connect flkboard identity
               </Button>
             </div>
           )
         ) : local === undefined && bound ? (
           <p role="status" className="space-y-3">
-            Checking this device’s Buzz identity…
+            Checking this device’s flkboard identity…
           </p>
         ) : local === null && bound ? (
           <div className="space-y-3">
             <p role="alert" className="error m-0">
-              Could not read this device’s Buzz identity, so community actions
+              Could not read this device’s flkboard identity, so community actions
               are paused.
             </p>
             <div className="mt-3">
@@ -640,12 +640,12 @@ export function HostedCommunities({
           <section className="space-y-3" aria-label="Identity mismatch">
             <InlineHeader
               icon={<WarningCircleIcon size={16} aria-hidden="true" />}
-              title="This account is connected to a different Buzz identity"
+              title="This account is connected to a different flkboard identity"
             />
             <p className="text-body-sm text-muted">
-              Your Builderlab account is linked to another Buzz key. Creating
+              Your Builderlab account is linked to another flkboard key. Creating
               communities and copying addresses are paused until the identities
-              match. To keep the account’s key, sign in to Buzz on this device
+              match. To keep the account’s key, sign in to flkboard on this device
               with that key instead of switching.
             </p>
             <dl className="text-body-sm">
@@ -669,7 +669,7 @@ export function HostedCommunities({
                   run: async () => {
                     check(
                       await api.call("unbind"),
-                      "Could not release the previously connected Buzz identity.",
+                      "Could not release the previously connected flkboard identity.",
                     );
                     setPendingDeletion(null);
                     // Unbound is a valid resting state; Connect recovers it.
@@ -741,7 +741,7 @@ export function HostedCommunities({
             ? []
             : [
                 {
-                  label: "Buzz identity",
+                  label: "flkboard identity",
                   value:
                     auth === undefined || (auth && local === undefined)
                       ? "…"
@@ -804,7 +804,7 @@ export function HostedCommunities({
             <EmptyState
               icon={<GlobeIcon />}
               title="Sign in to manage hosted communities"
-              description="Sign in through your browser to manage Builderlab hosting. The rest of Buzz works without a Builderlab account."
+              description="Sign in through your browser to manage Builderlab hosting. The rest of flkboard works without a Builderlab account."
               action={
                 <>
                   <Button
@@ -843,7 +843,7 @@ export function HostedCommunities({
               <div className={card}>
                 <p className="m-0 text-label">Deletion status is unknown</p>
                 <p className="text-body-sm text-muted">
-                  Buzz will not check automatically. Use Check deletion status
+                  flkboard will not check automatically. Use Check deletion status
                   when deletion is available. This resends the same request
                   UUID, which may admit the original intent; a failed check does
                   not prove the earlier request was never accepted.
@@ -1570,7 +1570,7 @@ function TransferDialog({
       preventClose={busy}
       initialFocus={recipientInput}
       title="Transfer ownership"
-      description={`Transfer ${name} to another person. You become a regular member. The recipient needs a connected Buzz identity first, and this can’t be undone.`}
+      description={`Transfer ${name} to another person. You become a regular member. The recipient needs a connected flkboard identity first, and this can’t be undone.`}
       actions={
         <>
           <Button disabled={busy} onClick={close}>

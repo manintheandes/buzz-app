@@ -15,7 +15,7 @@ const PRODUCTION: Environment = {
   cdn: "https://d2z0pbxrxbsiz5.cloudfront.net",
   shares: { "app.builderlab.xyz": "a", "builderlab.xyz": "agents" },
 };
-// Keyed by the build's Builderlab, as Buzz mobile's account environment; every
+// Keyed by the build's Builderlab, as flkboard mobile's account environment; every
 // other build reads the production cards, which are public.
 const ENVIRONMENTS: Readonly<Record<string, Environment>> = {
   "https://app.builderlabstaging.xyz": {

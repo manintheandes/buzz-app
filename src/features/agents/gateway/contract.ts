@@ -14,7 +14,7 @@ export const isBuzzUuid = (value: unknown): value is string =>
 export const isHex64 = (value: unknown): value is string =>
   typeof value === "string" && HEX64.test(value);
 
-/** A membership's immutable provenance within one Buzz session: the agent's
+/** A membership's immutable provenance within one flkboard session: the agent's
  * owner (never the triggering author), the agent's own hex pubkey (never an
  * AgentKey) and the relay's canonical NIP-11 community UUID. Client-asserted
  * provenance, not authentication: the gateway's ingress owns the principal. */
@@ -31,7 +31,7 @@ export type TurnContext = Readonly<{
   message_id: string | null;
   thread_id: string | null;
 }>;
-/** The Buzz product session saved beside a harness session: its UUID and the
+/** The flkboard product session saved beside a harness session: its UUID and the
  * identity it was minted for. Distinct from every native session id. */
 export type GatewayBinding = Readonly<{
   v: 1;
@@ -59,7 +59,7 @@ export const GATEWAY_ROLES = Object.freeze([
 ] as const);
 export type GatewayRole = (typeof GATEWAY_ROLES)[number];
 /** The build's context header profile: the launcher value, each role's
- * header name and the prefixes reserved to Buzz. Deployed values come only
+ * header name and the prefixes reserved to flkboard. Deployed values come only
  * from the build's descriptor; this code has none. */
 export type GatewayProfile = Readonly<{
   launcher_client: string;
@@ -151,14 +151,14 @@ export function bindSession(
       ok: false,
       error: "binding_malformed",
       message:
-        "This conversation's saved Buzz session is unreadable. Start a new session to continue.",
+        "This conversation's saved flkboard session is unreadable. Start a new session to continue.",
     };
   if (!sameIdentity(binding.identity, identity))
     return {
       ok: false,
       error: "identity_conflict",
       message:
-        "This conversation's Buzz session belongs to a different owner, agent or community. Start a new session to continue.",
+        "This conversation's flkboard session belongs to a different owner, agent or community. Start a new session to continue.",
     };
   return { ok: true, binding, persist: false };
 }
@@ -187,7 +187,7 @@ export function inferenceBundle(
   turn: TurnContext,
 ): Checked<GatewayHeaders> {
   const parsed = parseBinding(binding);
-  if (!parsed) return failed("The Buzz session binding is malformed");
+  if (!parsed) return failed("The flkboard session binding is malformed");
   const invalid = turnErrors(turn);
   if (invalid) return failed(invalid);
   return bundle(profile, parsed.client_session_id, parsed.identity, turn);
@@ -206,9 +206,9 @@ export function discoveryBundle(
   let session: string | null = null;
   if (binding !== undefined) {
     const parsed = parseBinding(binding);
-    if (!parsed) return failed("The Buzz session binding is malformed");
+    if (!parsed) return failed("The flkboard session binding is malformed");
     if (!sameIdentity(parsed.identity, route.identity))
-      return failed("The Buzz session belongs to a different membership");
+      return failed("The flkboard session belongs to a different membership");
     session = parsed.client_session_id;
   }
   return bundle(profile, session, route.identity, {});

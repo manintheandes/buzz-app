@@ -41,7 +41,7 @@ export type AgentOwnerAuthorization = Readonly<{
   ownerId: string;
 }>;
 
-/** NIP-56 types accepted by the Buzz relay for message reports. */
+/** NIP-56 types accepted by the flkboard relay for message reports. */
 export const REPORT_TYPES = [
   "spam",
   "profanity",

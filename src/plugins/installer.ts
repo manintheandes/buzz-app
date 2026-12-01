@@ -18,7 +18,7 @@ export type GitPluginInstallSource = Readonly<{
 }>;
 /**
  * One plugin artifact (`buzzodz plugin pack`) over HTTPS, for people without access
- * to the Git host. Buzz installs it only if it hashes to `sha256` and its manifest ID is `id`.
+ * to the Git host. flkboard installs it only if it hashes to `sha256` and its manifest ID is `id`.
  */
 export type UrlPluginInstallSource = Readonly<{
   id: string;

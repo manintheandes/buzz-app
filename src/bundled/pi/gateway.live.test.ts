@@ -48,7 +48,7 @@ const within=(promise,what)=>{let timer;return Promise.race([promise,new Promise
 const until=async test=>{const end=Date.now()+5000;while(!test()){if(Date.now()>end)throw new Error('timed out');await new Promise(r=>setTimeout(r,5));}};
 // The stand-in gateway: scripted streams in the protocol each request's path names.
 const events=list=>new Response(list.map(([type,data])=>'event: '+type+'\ndata: '+JSON.stringify({type,...data})+'\n\n').join(''),{headers:{'content-type':'text/event-stream'}});
-/** The host offers Buzz's send as buzz_send; its result is this text. */
+/** The host offers flkboard's send as buzz_send; its result is this text. */
 const ARGS='{"text":"hi"}', POSTED='posted 7f3a';
 /** Anthropic Messages: one text or tool_use block, after used input tokens. */
 const messages=(block,delta,stop,used=1)=>events([['message_start',{message:{id:'msg_1',type:'message',role:'assistant',model:'m',content:[],stop_reason:null,usage:{input_tokens:used,output_tokens:0}}}],['content_block_start',{index:0,content_block:block}],['content_block_delta',{index:0,delta}],['content_block_stop',{index:0}],['message_delta',{delta:{stop_reason:stop},usage:{output_tokens:1}}],['message_stop',{}]]);
@@ -127,8 +127,8 @@ Harness.open=async(...a)=>{
 const records=async()=>(await harness.snapshot(GatewayRuns,context))?.requests??{};
 const Replies=defineDoc({kind:'buzz.replies',version:1,scope:'session',initial:()=>({})});
 const destinations=async()=>(await harness.snapshot(Replies,context))??{};
-// The plugin: Buzz tools, protection, and the shared gateway contract answering
-// as answerGateway does, with Buzz sessions numbered in the order minted.
+// The plugin: flkboard tools, protection, and the shared gateway contract answering
+// as answerGateway does, with flkboard sessions numbered in the order minted.
 let gate=Promise.resolve(), sessions=0;
 Object.defineProperty(crypto,'randomUUID',{value:()=>'00000000-0000-4000-8000-'+String(++sessions).padStart(12,'0')});
 const IDENTITY={community_id:'22222222-2222-4222-8222-222222222222',human_pubkey:'a'.repeat(64),agent_pubkey:agent};
@@ -437,7 +437,7 @@ result.manualCompaction=true;
  const of=kind=>requests.slice(from).filter(r=>summary(r.body)===kind).map(r=>msg(r.headers));
  assert.deepEqual(of(false),['q1','q2','q2']);assert.deepEqual(of(true).sort(),['q1','q2']);}
 result.queued=true;
-// A request is a gateway one by its record alone. With no Buzz request, or
+// A request is a gateway one by its record alone. With no flkboard request, or
 // one the gateway never bound, it runs on Pi's own provider, here not
 // configured: nothing reaches the gateway. Another conversation's record is
 // refused before anything is sent.
@@ -540,7 +540,7 @@ assert.ok(requests.length>after);
 for(const h of sent(after)){assert.equal(msg(h),'e5');assert.equal(h['x-session-affinity'],sent(from)[0]['x-session-affinity']);}
 assert.equal(binds.length,bound+1);
 // Restarted after a tool call, before the request that sends its result:
-// that continuation, sent by the next host, still carries its Buzz request.
+// that continuation, sent by the next host, still carries its flkboard request.
 {const asked=Promise.withResolvers();
  replies.push(send(),init=>{asked.resolve();return new Promise((_,reject)=>init.signal?.addEventListener('abort',()=>reject(init.signal.reason)));});
  const from=requests.length,calls=toolCalls.length;
@@ -587,7 +587,7 @@ result.protected=true;await protectedPi.stop();
 // Each family's protocol, through pi-ai's own client.
 const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,headers:{'content-type':'application/json'}});
 // Every request method: its path, the call's own context and native affinity, and a refusal told at the revision it was admitted at.
-// A call with no Buzz request, or one found to have no record, is Pi's own
+// A call with no flkboard request, or one found to have no record, is Pi's own
 // provider's.
 {const told=[];let at=40;
  const routed=routeModels(models,({sessionId,telemetry})=>{const request=requestOf(telemetry);
@@ -639,7 +639,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
    assert.match(r.headers['x-session-affinity'],/^[0-9a-f-]{36}$/);assert.equal(r.headers['x-session-affinity'],pair[0].headers['x-session-affinity']);
    assert.match(r.headers['x-gw-launcher-session'],/^00000000-/);assert.equal(r.headers['x-gw-launcher-session'],pair[0].headers['x-gw-launcher-session']);
   }
-  // The tool ran through Buzz, and its result went back under the model's own call ID.
+  // The tool ran through flkboard, and its result went back under the model's own call ID.
   assert.deepEqual(toolCalls.slice(tooled).map(({name,arguments:a,agent:who})=>({name,a,who})),[{name:'send',a:{text:'hi'},who:agent}]);
   assert.deepEqual(toolResult(pair[1].body),{id:path.startsWith('anthropic')?'toolu_1':'call_1',text:POSTED,error:false});
   from=requests.length;replies.push(refusal);
@@ -651,7 +651,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
  assert.equal(denies.length,PATHS.length);
  result.protocols=true;
  // Two eligible agents with their own identities and an external one, at once: each gateway request,
- // both in flight together, carries its own agent's identity and Buzz session; the external one never reaches it.
+ // both in flight together, carries its own agent's identity and flkboard session; the external one never reaches it.
  {const other='f'.repeat(64),both=Promise.withResolvers();let inflight=0;
   await pi.rpc('open',{agent:other,tools});
   await pi.rpc('open',{agent:outside,tools:[]});
@@ -693,7 +693,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
   assert.equal(msg(again),'f1');assert.equal(denies.length,told);
   result.offline=true;}
  // Without the gateway: a turn the runner sent without delivery.gateway runs
- // Pi's own provider, with no binding or gateway request, and so no Buzz
+ // Pi's own provider, with no binding or gateway request, and so no flkboard
  // headers: the same built-in model on its own provider, as the runner's
  // fallback sends it. A missing default stays the agent's own failure. A turn
  // through the gateway after still binds.
@@ -708,7 +708,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
   const contexts=[];const told=text=>ctx=>{contexts.push(JSON.stringify(ctx));return fauxAssistantMessage(text);};
   faux.setResponses([told('local')]);
   // A wake's notice, the runner's, shows on its own prompt: display only.
-  const NOTICE="Ran without the agent gateway: Buzz couldn't reach the gateway.";
+  const NOTICE="Ran without the agent gateway: flkboard couldn't reach the gateway.";
   const {submission,conversation}=await pi.rpc('deliver',turn('f1',{agent:who,...ordinary,notice:NOTICE}));
   const done=await pi.rpc('wait',{agent:who,submission,request:'f1'});
   assert.equal(done.status,'done');assert.equal(done.text,'local');
@@ -737,7 +737,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
   const session=through[0].headers['x-gw-launcher-session'];
   // A new session taken without the gateway: its turns, a watch's with its
   // reply destination too, bind nothing; the next through the gateway is the
-  // reset's, with a new Buzz session.
+  // reset's, with a new flkboard session.
   await pi.rpc('session',{agent:who,key,action:'new'});
   faux.setResponses([fauxAssistantMessage('new'),fauxAssistantMessage('woken')]);
   assert.equal((await runAs(pi,who,'f6',ordinary)).text,'new');
@@ -749,7 +749,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
   const renewed=sent(from)[0]['x-gw-launcher-session'];
   assert.ok(renewed&&renewed!==session);
   // Across a restart: Pi's own provider still sends nothing to the gateway,
-  // and the gateway resumes the conversation's Buzz session.
+  // and the gateway resumes the conversation's flkboard session.
   await pi.stop();pi=start();
   await pi.rpc('open',{agent:who,tools});
   // Kept across the restart, on that prompt only.
@@ -763,7 +763,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
   assert.deepEqual([...new Set(sent(from).map(h=>h['x-gw-launcher-session']))],[renewed]);
   // A request bound to the gateway, asked again without it after a restart,
   // keeps its mode: Pi's own submission answers it, and its run continues
-  // through the gateway with its own Buzz context. Nothing binds or switches.
+  // through the gateway with its own flkboard context. Nothing binds or switches.
   replies.push(init=>new Promise((_,reject)=>init.signal?.addEventListener('abort',()=>reject(init.signal.reason))));
   from=requests.length;
   const held=await pi.rpc('deliver',turn('f10',{agent:who,key}));
@@ -971,7 +971,7 @@ const refusal=()=>new Response('{"error":{"message":"denied"}}',{status:401,head
   await assert.rejects(waiting,/This agent was closed/);assert.ok(settled);
   // A wake's notice, with the failure that came before Pi had its prompt.
   await pi.rpc('open',{agent:who,tools});
-  const NOTICE="Ran without the agent gateway: Buzz couldn't reach the gateway.";
+  const NOTICE="Ran without the agent gateway: flkboard couldn't reach the gateway.";
   await assert.rejects(pi.rpc('deliver',turn('h5',{agent:who,key:'chan/unset',provider:'',model:'',gatewayTurn:undefined,notice:NOTICE})),/has no model/);
   const {places}=await pi.rpc('places',{agent:who});
   const {entries}=await pi.rpc('entries',{agent:who,conversation:places.find(p=>p.key==='chan/unset').conversation});
@@ -1063,7 +1063,7 @@ console.log(JSON.stringify(result));
 `;
 
 it.skipIf(!deps)(
-  "routes gateway mode requests with their run's Buzz context",
+  "routes gateway mode requests with their run's flkboard context",
   async () => {
     const folder = await mkdtemp(join(tmpdir(), "buzz-pi-gateway-"));
     try {

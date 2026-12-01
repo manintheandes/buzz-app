@@ -2224,7 +2224,7 @@ export function SearchResults({
       ? (text: string): SearchDestination => ({
           key: "ask",
           label: askAgent.name,
-          detail: `Search Buzz to answer: ${text}`,
+          detail: `Search flkboard to answer: ${text}`,
           icon: RobotIcon,
           trailing: (
             <span className="search-peek-start text-body-sm text-subtle">
@@ -2771,7 +2771,7 @@ export function SearchResults({
         displayQuery={displayQuery}
         onDisplayQueryChange={updateDisplayQuery}
         input={input}
-        label={scopedChannelId ? "Search this conversation" : "Search Buzz"}
+        label={scopedChannelId ? "Search this conversation" : "Search flkboard"}
         onBack={guideOpen ? () => setGuideQuery(undefined) : undefined}
         fieldAction={
           <>

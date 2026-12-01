@@ -128,7 +128,7 @@ export function useSearchSettings({
       ).groups.flatMap((group) =>
         group.sections.flatMap((section) => {
           const match = matchSection(section.label, needle);
-          // A group label such as "Buzz" or "Community" names many sections,
+          // A group label such as "flkboard" or "Community" names many sections,
           // so it ranks a step behind a section's own label, as a plugin's
           // category does.
           const rank = Math.min(

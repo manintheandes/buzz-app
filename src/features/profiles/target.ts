@@ -68,7 +68,7 @@ export function profileActivityViewKey(target: string): string | undefined {
  * profile shown for them. Each opening is numbered, so a profile can tell a
  * new one from one it already has. */
 const transcriptRequests = new Map<string, number>();
-/** The Buzz events an opening asks its transcript to show, by opening. */
+/** The flkboard events an opening asks its transcript to show, by opening. */
 const transcriptFocus = new Map<number, readonly string[]>();
 const transcriptListeners = new Set<() => void>();
 let transcriptOpenings = 0;

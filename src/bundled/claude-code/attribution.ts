@@ -15,7 +15,7 @@ export const HARNESS = "claude-code";
 
 /** What has Claude (2.1.323's strings) send its requests to a provider other
  * than Anthropic's API: on only for "1", "true", "yes" or "on". Read only,
- * so a person's Bedrock or Vertex setup never carries Buzz's context. */
+ * so a person's Bedrock or Vertex setup never carries flkboard's context. */
 export const PROVIDERS = [
   "CLAUDE_CODE_USE_BEDROCK",
   "CLAUDE_CODE_USE_VERTEX",
@@ -39,7 +39,7 @@ export type Attribution = Readonly<{
 
 /** Claude's settings sources, lowest precedence first (Claude Code's
  * documented order: managed policy, command line, local, project, user).
- * Buzz's apply writes the flag layer; nothing else launches with one. */
+ * flkboard's apply writes the flag layer; nothing else launches with one. */
 const SOURCES = [
   "userSettings",
   "projectSettings",
@@ -49,12 +49,12 @@ const SOURCES = [
 ] as const;
 const FLAG = "flagSettings";
 const POLICY = "policySettings";
-/** The one flag env key Buzz writes. */
+/** The one flag env key flkboard writes. */
 export const HEADERS = "ANTHROPIC_CUSTOM_HEADERS";
 
 /** What a process's settings say now, read at each new turn. */
 export type Settings = Readonly<{
-  /** The person's own custom headers: the highest source but Buzz's flag
+  /** The person's own custom headers: the highest source but flkboard's flag
    * layer (and a policy) that sets them, as Claude's newline-separated text. */
   headers: string | undefined;
   endpoint: string | undefined;
@@ -62,9 +62,9 @@ export type Settings = Readonly<{
   provider: boolean;
   /** A managed policy sets custom headers, which outrank Buzz's. */
   policy: boolean;
-  /** The flag layer's env holds any key, or any but Buzz's one. Replacing
+  /** The flag layer's env holds any key, or any but flkboard's one. Replacing
    * it drops every other key, so Buzz writes it only when it holds none
-   * before Buzz's first write, and none but Buzz's after. */
+   * before Buzz's first write, and none but flkboard's after. */
   flag: Readonly<{ any: boolean; others: boolean }>;
   /** Claude's inherited env sets custom headers, which its settings don't
    * report; undefined when that couldn't be checked. */
@@ -73,15 +73,15 @@ export type Settings = Readonly<{
 
 const NOTICE = "Not attributed in the agent gateway";
 export const UNREADABLE = `${NOTICE}: Claude didn't report its settings.`;
-export const UNAPPLIED = `${NOTICE}: Claude didn't confirm Buzz's header change, so it may send either the earlier or the new headers.`;
-export const STALE = `${NOTICE}: Claude didn't report its settings, so it may still send Buzz's earlier headers.`;
-export const MASKED = `${NOTICE}: Buzz removed its headers, but until the next turn Claude keeps its current custom headers even if its settings change.`;
-export const SHARED = `${NOTICE}: another flag setting now shares Claude's env with Buzz's headers, so Buzz left them rather than erase it.`;
+export const UNAPPLIED = `${NOTICE}: Claude didn't confirm flkboard's header change, so it may send either the earlier or the new headers.`;
+export const STALE = `${NOTICE}: Claude didn't report its settings, so it may still send flkboard's earlier headers.`;
+export const MASKED = `${NOTICE}: flkboard removed its headers, but until the next turn Claude keeps its current custom headers even if its settings change.`;
+export const SHARED = `${NOTICE}: another flag setting now shares Claude's env with flkboard's headers, so flkboard left them rather than erase it.`;
 export const PROVIDER = `${NOTICE}: Claude is set to use another provider.`;
 export const ELSEWHERE = `${NOTICE}: Claude's own endpoint isn't the agent gateway.`;
 export const POLICY_HEADERS = `${NOTICE}: a managed Claude policy sets its custom headers.`;
-export const FOREIGN = `${NOTICE}: something other than Buzz set Claude's flag settings env, which Buzz's headers would replace.`;
-export const INHERITED = `${NOTICE}: Claude's custom headers come from the app's environment, which Buzz can't read to keep them.`;
+export const FOREIGN = `${NOTICE}: something other than flkboard set Claude's flag settings env, which flkboard's headers would replace.`;
+export const INHERITED = `${NOTICE}: Claude's custom headers come from the app's environment, which flkboard can't read to keep them.`;
 export const PROTECTED = `${NOTICE}: protected Claude agents keep their own pinned launch.`;
 /** A shared-contract refusal (binding or context) as this turn's notice. */
 export const refused = (message: string) => `${NOTICE}: ${message}`;

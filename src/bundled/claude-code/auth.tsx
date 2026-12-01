@@ -23,7 +23,7 @@ const NO_KEY =
   "Claude needs an Anthropic API key. Add one in Settings → Claude.";
 /** What setup says while Claude has no working setup: either way works. */
 export const CONNECT =
-  "Buzz can help you configure your Claude setup with an API key, or use the Claude CLI to configure your own connection and refresh Buzz.";
+  "flkboard can help you configure your Claude setup with an API key, or use the Claude CLI to configure your own connection and refresh flkboard.";
 /** What setup says first: the key is one for all of Claude, not per agent. */
 export const KEY_ONCE = `${CONNECT} Create a key at console.anthropic.com and paste it below.`;
 const REJECTED_KEY =
@@ -61,11 +61,11 @@ async function output(spawn: Spawn, id: string) {
 const STATUS_TIMEOUT_MS = 15_000;
 type Connection = Readonly<{ account?: string }>;
 
-/** The person's own Claude setup, which works without Buzz's key: what
+/** The person's own Claude setup, which works without flkboard's key: what
  * `claude auth status` finds in `~/.claude`, its settings and the app's
  * environment, asked as every Claude starts (`ENV`) and without the key:
  * found, or undefined when it is signed out; throws when Claude cannot say,
- * such as before Buzz's copy is installed. Which setup it is stays Claude's
+ * such as before flkboard's copy is installed. Which setup it is stays Claude's
  * own, so nothing names it. It reads only local settings, so revoked
  * credentials still count until a turn fails. */
 async function ownConnection(spawn: Spawn): Promise<Connection | undefined> {
@@ -421,7 +421,7 @@ const agentSetsKey = async (options: Parameters<Spawn>[1]) =>
     ])
   ).some((names) => names?.includes("ANTHROPIC_API_KEY"));
 
-/** Whether a turn's error is Buzz's own refusal to start Claude without a
+/** Whether a turn's error is flkboard's own refusal to start Claude without a
  * key, rather than anything Claude said. */
 export const refusedByBuzz = (error: string) => error.includes(NO_KEY);
 
@@ -574,7 +574,7 @@ function KeyForm({
       label={replace ? "Replace API key" : "Anthropic API key"}
       description={
         replace
-          ? "Create a key at console.anthropic.com. Buzz keeps it securely on this computer and gives it only to Claude, so commands your Claude agents run can read it."
+          ? "Create a key at console.anthropic.com. flkboard keeps it securely on this computer and gives it only to Claude, so commands your Claude agents run can read it."
           : "Your key will be stored securely on this computer."
       }
       value={key}

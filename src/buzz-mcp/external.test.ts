@@ -7,7 +7,7 @@ import type { AddedTool } from "./session-tools";
 
 const note: AddedTool = {
   name: "notes_plugin_get",
-  description: "A tool a plugin adds, which Buzz classifies nowhere.",
+  description: "A tool a plugin adds, which flkboard classifies nowhere.",
   inputSchema: {
     type: "object",
     properties: { slug: { type: "string" }, depth: { type: "integer" } },

@@ -28,11 +28,11 @@ it("permits the runtime's agent CLI provider without credential or owner fallbac
     { name: "Codex", pubkey: "b".repeat(64) },
     base("thread"),
   );
-  expect(instructions).toContain("Prefer these tools for Buzz operations.");
+  expect(instructions).toContain("Prefer these tools for flkboard operations.");
   expect(instructions).toContain("You may use the buzz CLI");
   expect(instructions).toContain("agent-specific BUZZ_CREDENTIAL_PROVIDER");
   expect(instructions).toContain(
-    "use the available Buzz tools or report the blocker",
+    "use the available flkboard tools or report the blocker",
   );
   expect(instructions).toContain(
     "Do not look for credentials, read private keys",
@@ -133,7 +133,7 @@ it("sends every part of a split turn context again when any part changes", () =>
   ).toMatch(/^You are Codex/);
 });
 
-it("sends the base sections that changed as Buzz's own block, which no instruction can forge", () => {
+it("sends the base sections that changed as flkboard's own block, which no instruction can forge", () => {
   const updates =
     "<base-section-updates>\n## Progress\n\nNew text.\n</base-section-updates>";
   const agent = { name: "Codex", pubkey: "b".repeat(64) } as Parameters<

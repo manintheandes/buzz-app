@@ -86,7 +86,7 @@ async function printed(spawn: Spawn, id: string, count: number) {
   const { code, stdout, stderr } = await collect(spawn, id, []);
   const lines = stdout.trim().split("\n");
   if (code !== 0 || lines.length < count || lines.some((line) => !line))
-    throw new Error(stderr.trim() || `Buzz's Codex ${id} is unavailable`);
+    throw new Error(stderr.trim() || `flkboard's Codex ${id} is unavailable`);
   return lines;
 }
 
@@ -242,8 +242,8 @@ export class CodexSetup {
   private cancelled = false;
   /** Releases that failed their test, not downloaded again until restart. */
   private readonly refused = new Set<string>();
-  /** Looking for Buzz's copy or downloading one, which deliveries wait for
-   * while Buzz has found no copy to run. */
+  /** Looking for flkboard's copy or downloading one, which deliveries wait for
+   * while flkboard has found no copy to run. */
   private holding: Promise<void> | undefined;
   private checked: Promise<CodexStatus> | undefined;
 
@@ -435,7 +435,7 @@ export class CodexSetup {
       this.refused.add(latest);
       const reason = `Codex ${latest} failed its test: ${message(error)}`;
       this.set({
-        notice: current ? `${reason}. Buzz keeps using ${current}.` : reason,
+        notice: current ? `${reason}. flkboard keeps using ${current}.` : reason,
       });
       throw new Error(reason);
     }

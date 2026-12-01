@@ -137,7 +137,7 @@ const started = (events, request) => new Promise((resolve) => { const check = ()
 
 let pi = start();
 await pi.rpc("open", { agent, tools });
-// A provider only a Pi package adds is not one Buzz's Pi has.
+// A provider only a Pi package adds is not one flkboard's Pi has.
 out.unknown = await pi.rpc("test", { provider: "databricks", model: "m" }).catch((error) => error.message);
 // A final send ends the run without another model call.
 faux.setResponses([fauxAssistantMessage(fauxToolCall("buzz_send", { text: "hi", final: true }), { stopReason: "toolUse" })]);
@@ -176,7 +176,7 @@ const blockedHooks = hookEvents.length;
 const blocked = await pi.rpc("deliver", turn("HOOK", "blocked tool"));
 out.blocked = { ...(await pi.rpc("wait", { agent, submission: blocked.submission })), messages: blockedMessages, tools: pi.tools.splice(0), conversation: blocked.conversation };
 out.blocked.steps = pi.events.slice(blockedFrom).filter((event) => event.type === "step");
-// Buzz's hooks see only calls that ran: a blocked one gets no afterTool.
+// flkboard's hooks see only calls that ran: a blocked one gets no afterTool.
 out.blocked.hooks = hookEvents.slice(blockedHooks);
 blockTools = false;
 // A request while the run works steers it.
@@ -875,7 +875,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       expect(await mode(database)).toBe(0o600);
     }
     expect(out.unknown).toBe(
-      "databricks isn't one of Pi's built-in providers, and no Pi package Buzz loaded adds it. Buzz loads the packages in Pi's settings when it starts. Choose another provider in the agent's Identity tab.",
+      "databricks isn't one of Pi's built-in providers, and no Pi package flkboard loaded adds it. flkboard loads the packages in Pi's settings when it starts. Choose another provider in the agent's Identity tab.",
     );
     expect(out.a).toMatchObject({ status: "done", calls: 1 });
     expect(out.a.tools).toEqual([
@@ -898,7 +898,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       conversation: out.a.conversation,
     });
     expect(JSON.stringify(out.blocked.messages)).toContain(
-      "[Buzz plugin: fixture-policy] Fixture blocks the command",
+      "[flkboard plugin: fixture-policy] Fixture blocks the command",
     );
     expect(out.cleanupFailure).toMatchObject({
       status: "done",
@@ -952,7 +952,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
     // What a Buzz tool answered is what the model reads.
     expect(out.c.rewritten).toMatchObject({ text: "Rewritten arguments" });
     expect(out.c.results.at(-1)).toEqual([
-      { type: "text", text: "[Buzz plugin: fixture-policy]" },
+      { type: "text", text: "[flkboard plugin: fixture-policy]" },
       { type: "text", text: "Replaced result" },
     ]);
     expect(out.stopped).toEqual({ status: "closed" });
@@ -1203,7 +1203,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
     expect(out.errors).toEqual([
       {
         source: "npm:pi-example",
-        error: "Buzz loads only Pi packages in a local folder",
+        error: "flkboard loads only Pi packages in a local folder",
       },
       { source: "../broken", error: "No token" },
       { source: "../clash", error: "Another extension is named coding-tools" },
@@ -1218,7 +1218,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       {
         source: "../fetches",
         error:
-          "Provider fetched lists no models, and Buzz doesn't fetch a provider's models",
+          "Provider fetched lists no models, and flkboard doesn't fetch a provider's models",
       },
       {
         source: "../legacy-wrap",
@@ -1255,7 +1255,7 @@ describe.skipIf(!DEPS)("the Pi host on Pi durable", () => {
       ["shout", false, [{ type: "text", text: "HI" }]],
     ]);
     expect(out.unknown).toContain(
-      "nope isn't one of Pi's built-in providers, and no Pi package Buzz loaded adds it. Pi could not load the package npm:pi-example: Buzz loads only Pi packages in a local folder. Pi could not load the package ../broken: No token.",
+      "nope isn't one of Pi's built-in providers, and no Pi package flkboard loaded adds it. Pi could not load the package npm:pi-example: flkboard loads only Pi packages in a local folder. Pi could not load the package ../broken: No token.",
     );
   }, 90_000);
 });

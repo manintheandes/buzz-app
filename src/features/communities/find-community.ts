@@ -36,7 +36,7 @@ const BUZZ_SOFTWARE = "https://github.com/block/buzz";
 
 /**
  * NIP-11 and the join policy in parallel; the NIP-11 verdict is reported first.
- * A policy 404 means "none" only once NIP-11 has confirmed a Buzz relay; any
+ * A policy 404 means "none" only once NIP-11 has confirmed a flkboard relay; any
  * other non-answer is retryable rather than a silent waiver of consent.
  */
 export async function findCommunity(
@@ -95,7 +95,7 @@ async function relayInfo(response: Response) {
   const info = body as Record<string, unknown>;
   // buzz-relay nip11.rs hard-codes both; either identifies the software.
   if (
-    info.name !== "Buzz Relay" &&
+    info.name !== "flkboard Relay" &&
     !(
       typeof info.software === "string" &&
       info.software.startsWith(BUZZ_SOFTWARE)

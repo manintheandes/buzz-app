@@ -271,7 +271,7 @@ function PluginProvenance({
   className?: string | undefined;
 }) {
   const label = [
-    source === "bundled" ? "Buzz" : publisher,
+    source === "bundled" ? "flkboard" : publisher,
     managedBy && `Managed by ${managedBy}`,
   ]
     .filter(Boolean)
@@ -433,7 +433,7 @@ function PluginDetails({
             {plugin.source === "bundled" ? (
               <span className={styles.pluginInstallBadge}>
                 <CheckCircleIcon size={14} aria-hidden="true" />
-                Made by Buzz
+                Made by flkboard
               </span>
             ) : (
               <PluginProvenance
@@ -1132,7 +1132,7 @@ export function Settings({
     }
   }, [catalog, navigation, selectedPlugin, selectedPluginId]);
   const closePluginImport = () => {
-    // "Open in Buzz" and "Open plugin" show their plugin before this dismissal
+    // "Open in flkboard" and "Open plugin" show their plugin before this dismissal
     // lands. An install finishing after Back closes nothing.
     if (
       navigation?.target.kind === "settings" &&

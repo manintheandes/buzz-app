@@ -53,7 +53,7 @@ const FRAMES = /^(owner-section|plugin-section|base-section-updates|base)$/i;
 /** Inline code, as a default text names a tag in it: `<mention>`. */
 const CODE = /(`[^`\n]*`)/;
 /** Replacement `text` as it is printed in its wrapper: it cannot close the
- * wrapper or open or close another of Buzz's tags. A tag in inline code is a
+ * wrapper or open or close another of flkboard's tags. A tag in inline code is a
  * reference, so it stays as written unless it frames a section. */
 export const wrapped = (text: string) =>
   text

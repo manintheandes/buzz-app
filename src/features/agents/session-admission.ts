@@ -500,7 +500,7 @@ export function createSessionAdmissions(root: Context, storage: AgentStore) {
           router: saved.router,
           association: structuredClone(saved.association),
         }),
-        // A plugin's text: it cannot open Buzz's own sections of a turn.
+        // A plugin's text: it cannot open flkboard's own sections of a turn.
         ...(!saved.contextAcknowledged && saved.context
           ? { context: unframed(saved.context) }
           : {}),

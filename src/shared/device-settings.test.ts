@@ -152,7 +152,7 @@ it("reports a write the owner did not take, and one it could not save", () => {
 it("changes nothing once the setting's owner has stopped", () => {
   const { setting, write } = fake({ live: () => false });
   expect(() => createDeviceSettings([setting]).set(setting.key, "two")).toThrow(
-    "Buzz is closing; the setting was not changed.",
+    "flkboard is closing; the setting was not changed.",
   );
   expect(write).not.toHaveBeenCalled();
 });

@@ -76,7 +76,7 @@ export type FakeGoose = {
   killed: boolean;
   /** Asks the client a request and resolves with its response. */
   ask(method: string, params: Record<string, unknown>): Promise<Message>;
-  /** An MCP message for the Buzz tools from `sessionId`, sent to the server
+  /** An MCP message for the flkboard tools from `sessionId`, sent to the server
    * its `session/new` declared. */
   mcp(
     sessionId: string,
@@ -260,7 +260,7 @@ export function fakeSpawn(
           (item) => item.url === declared.get(sessionId),
         );
         if (!server || server.closed)
-          throw new Error(`No Buzz MCP server for ${sessionId}`);
+          throw new Error(`No flkboard MCP server for ${sessionId}`);
         const body = { jsonrpc: "2.0", id: ++mcpRequests, method, params };
         return (await answerMcp(
           server.handler,

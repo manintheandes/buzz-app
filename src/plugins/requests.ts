@@ -27,7 +27,7 @@ declare module "@deepseek-ai/cordis" {
 export type PluginRequests = ReturnType<typeof createPluginRequests>;
 
 export type PluginRequestAction = "install" | "update" | "enable" | "remove";
-/** A change an agent asked for, waiting for the person using Buzz. */
+/** A change an agent asked for, waiting for the person using flkboard. */
 export type PluginRequest = Readonly<{
   id: string;
   requester: Readonly<{ pubkey: string; name: string }>;
@@ -159,7 +159,7 @@ export function createPluginRequests({
       );
     if (buzzHosted(repository))
       throw new Error(
-        "Ask your owner to add plugins from Buzz-hosted repositories in Settings",
+        "Ask your owner to add plugins from flkboard-hosted repositories in Settings",
       );
     const scope = gitScope(commit, path);
     const preview = scope.length
@@ -251,7 +251,7 @@ export function createPluginRequests({
     if (input.action === "remove" && bundled)
       throw new Error("Bundled plugins cannot be removed");
     if (input.action !== "update") return { pluginId: id, pluginName: name };
-    if (bundled) throw new Error("Bundled plugins update with Buzz");
+    if (bundled) throw new Error("Bundled plugins update with flkboard");
     unmanaged(id);
     const recorded = plugin.updateSource;
     // A folder install updates from its saved folder, as Settings' Update does.

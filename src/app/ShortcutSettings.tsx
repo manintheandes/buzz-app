@@ -238,13 +238,13 @@ function useShortcutGroups({
   const groups: Group[] = [
     {
       id: "host",
-      label: "Buzz",
+      label: "flkboard",
       sortKey: "",
       rows: host.map((shortcut) =>
         row(
           shortcut.id,
           shortcut,
-          "Buzz",
+          "flkboard",
           desktop &&
             shortcut.binding.some((binding) =>
               includes(apple ? MAC_DESKTOP_CHORDS : DESKTOP_CHORDS, binding),
@@ -421,7 +421,7 @@ export function ShortcutSettings({
       desktop &&
       includes(apple ? MAC_DESKTOP_CHORDS : DESKTOP_CHORDS, binding)
     )
-      return refuse(`${chord} is reserved by Buzz. Try another.`);
+      return refuse(`${chord} is reserved by flkboard. Try another.`);
     const conflict = rows.find(
       (row) =>
         competes(target, row) &&
@@ -626,7 +626,7 @@ function ShortcutRow({
             row.override ||
             sharedWith.length > 0 ? (
             <>
-              {row.readOnly && <span className="block">Reserved by Buzz</span>}
+              {row.readOnly && <span className="block">Reserved by flkboard</span>}
               {row.override && <span className="block">Modified</span>}
               {sharedWith.length > 0 && (
                 <span className="block text-subtle">

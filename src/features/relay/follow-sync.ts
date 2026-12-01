@@ -1,6 +1,6 @@
 import { READ_STATE_MAX, record, uint32 } from "./read-state-model.ts";
 
-/** NIP-RS "Buzz Thread Follow Choices": one installation's own-slot recovery
+/** NIP-RS "flkboard Thread Follow Choices": one installation's own-slot recovery
  * state, kept as three separate authorities (rules: PLANS
  * READ_STATE_FOLLOW_SYNC_RULES_2026_11_14 §2):
  * - `heads`: the accepted own head per coordinate, exactly as published;

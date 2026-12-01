@@ -89,7 +89,7 @@ export interface BrowserPlatform {
   action(sessionId: string, action: BrowserAction): Promise<void>;
   status(sessionId: string): Promise<BrowserStatus>;
   detach(sessionId: string): Promise<void>;
-  /** Opens `url` in the system browser, outside Buzz. */
+  /** Opens `url` in the system browser, outside flkboard. */
   openExternal(url: string): Promise<void>;
 }
 

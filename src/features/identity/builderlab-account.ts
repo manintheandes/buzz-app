@@ -93,8 +93,8 @@ export type FirstRunAccount = Readonly<{
    */
   bind(pubkey: string): Promise<void>;
   /**
-   * Binds installed old Buzz's key, which native signs with straight from old
-   * Buzz's storage and never saves, and resolves to it; then it may be saved
+   * Binds installed old flkboard's key, which native signs with straight from old
+   * flkboard's storage and never saves, and resolves to it; then it may be saved
    * here. Resolves null when there is no usable old key: none can be read, or
    * kgoose refuses it as another account's (`pubkey_already_bound`).
    */
@@ -221,7 +221,7 @@ const ACCOUNT_ERRORS: Readonly<
   Record<string, Readonly<{ message?: string; retryable?: true }>>
 > = {
   invalid_origin: {
-    message: "Builderlab didn’t accept this request from Buzz.",
+    message: "Builderlab didn’t accept this request from flkboard.",
   },
   invalid_challenge: {
     message:

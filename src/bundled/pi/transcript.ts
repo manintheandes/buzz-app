@@ -60,7 +60,7 @@ export type PiEntry = Readonly<{
   at?: number;
   model?: readonly Message[];
 }>;
-/** The Pi conversation of a Buzz thread or channel. */
+/** The Pi conversation of a flkboard thread or channel. */
 type Conversation = Readonly<{
   conversation: number;
   channelId: string;

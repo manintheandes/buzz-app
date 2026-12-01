@@ -29,7 +29,7 @@ export type DeepLinkHost = Readonly<{
   navigation: Pick<Navigation, "open" | "snapshot" | "subscribe">;
   /** Host-only: record an ingress that produced no destination. */
   fail(reason: OpenFailure, retry?: () => Promise<OpenResult>): void;
-  /** Explain a link that names no Buzz destination. */
+  /** Explain a link that names no flkboard destination. */
   rejected(): void;
   /** A newer link names a destination, so an earlier rejection's notice is stale. */
   accepted(): void;
@@ -56,7 +56,7 @@ const buzzLink = (url: unknown) =>
     : null;
 
 /** Decide what one OS URL means for the signed-in client. The OS ingress accepts
- * the Buzz link forms, `buzz://message?channel=&id=[&thread=]` and
+ * the flkboard link forms, `buzz://message?channel=&id=[&thread=]` and
  * `buzz://channel/<id>`, which carry no community and so bind to the selected one.
  * A bound target still passes the usual viewer, membership and channel checks;
  * nothing here grants access. */
@@ -297,10 +297,10 @@ export function bindDeepLinks(
           continue;
         // Two ingress-only links name no destination; neither is held, bound
         // or rejected, and they follow different selection rules:
-        // - Bare `buzz://` (Builderlab's "Open Buzz app") only asks for the
+        // - Bare `buzz://` (Builderlab's "Open flkboard app") only asks for the
         //   app, which native has already brought forward. Selection skips it,
         //   so it never displaces a real link, in this batch or already held.
-        // - `buzz://sign-in` (the account pages' "Open Buzz") wins selection
+        // - `buzz://sign-in` (the account pages' "Open flkboard") wins selection
         //   like any other latest link, so earlier links in this batch are
         //   dropped, then asks first-run to sign in again
         //   (`identity/sign-in-requests.ts`). A link already held stays held.

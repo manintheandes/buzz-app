@@ -201,7 +201,7 @@ describe.skipIf(!BIN)("claude attribution", () => {
       rmSync(folder, { recursive: true, force: true });
   });
 
-  it("updates and removes Buzz's headers in one process, keeping the person's", {
+  it("updates and removes flkboard's headers in one process, keeping the person's", {
     timeout: 120_000,
   }, async () => {
     const claude = await ClaudeProcess.start(
@@ -324,7 +324,7 @@ describe.skipIf(!BIN)("claude attribution", () => {
         expect(reached.get(headers)).toBe("gateway");
         expect(headers["x-keep-live"]).toBe("v2");
       }
-      // The new origin gets the person's own headers and none of Buzz's.
+      // The new origin gets the person's own headers and none of flkboard's.
       expect(moved.length).toBeGreaterThan(0);
       for (const headers of moved) {
         expect(reached.get(headers)).toBe("other");
@@ -341,7 +341,7 @@ describe.skipIf(!BIN)("claude attribution", () => {
     }
   });
 
-  it("removes Buzz's headers where the person set none", {
+  it("removes flkboard's headers where the person set none", {
     timeout: 120_000,
   }, async () => {
     const claude = await ClaudeProcess.start(isolated({}), {
